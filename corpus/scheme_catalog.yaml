@@ -1,0 +1,312 @@
+# Groww-only corpus: each of the 14 Direct Growth schemes uses its Groww URL
+# as the sole fetchable evidence document (problemStatement.md option B).
+
+amcs:
+  - hdfc
+  - icici
+  - kotak
+plan_default: direct
+option_default: growth
+
+_SCHEME_USE_FOR: &scheme_use_for
+  - product_facts
+  - expense_ratio
+  - exit_load
+  - min_sip
+  - riskometer
+  - benchmark
+  - min_investment
+  - nav
+
+schemes:
+  - scheme_id: hdfc-mid-cap-direct-growth
+    scheme_name: HDFC Mid Cap Fund
+    plan: direct
+    option: growth
+    amc: hdfc
+    amfi_code: "118989"
+    aliases:
+      - HDFC Mid Cap Fund
+      - HDFC Mid Cap Fund Direct Growth
+      - HDFC Mid Cap
+      - mid cap
+      - mid-cap
+      - hdfc mid cap
+    reference_url: https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth
+    documents:
+      - doc_id: hdfc-mid-cap-groww
+        doc_type: scheme_page
+        url: https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth
+        use_for: *scheme_use_for
+
+  - scheme_id: hdfc-small-cap-direct-growth
+    scheme_name: HDFC Small Cap Fund
+    plan: direct
+    option: growth
+    amc: hdfc
+    amfi_code: "130503"
+    aliases:
+      - HDFC Small Cap Fund
+      - HDFC Small Cap Fund Direct Growth
+      - HDFC Small Cap
+      - small cap
+      - small-cap
+      - hdfc small cap
+    reference_url: https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth
+    documents:
+      - doc_id: hdfc-small-cap-groww
+        doc_type: scheme_page
+        url: https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth
+        use_for: *scheme_use_for
+
+  - scheme_id: hdfc-large-cap-direct-growth
+    scheme_name: HDFC Large Cap Fund
+    plan: direct
+    option: growth
+    amc: hdfc
+    amfi_code: "119018"
+    aliases:
+      - HDFC Large Cap Fund
+      - HDFC Large Cap Fund Direct Growth
+      - HDFC Large Cap
+      - large cap
+      - large-cap
+      - hdfc large cap
+    reference_url: https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth
+    documents:
+      - doc_id: hdfc-large-cap-groww
+        doc_type: scheme_page
+        url: https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth
+        use_for: *scheme_use_for
+
+  - scheme_id: hdfc-silver-etf-fof-direct-growth
+    scheme_name: HDFC Silver ETF Fund of Fund
+    plan: direct
+    option: growth
+    amc: hdfc
+    amfi_code: "150737"
+    aliases:
+      - HDFC Silver ETF Fund of Fund
+      - HDFC Silver ETF FoF
+      - HDFC Silver ETF FoF Direct Growth
+      - silver etf fof
+      - silver
+      - hdfc silver
+    reference_url: https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth
+    documents:
+      - doc_id: hdfc-silver-etf-fof-groww
+        doc_type: scheme_page
+        url: https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth
+        use_for: *scheme_use_for
+
+  - scheme_id: hdfc-multi-cap-direct-growth
+    scheme_name: HDFC Multi Cap Fund
+    plan: direct
+    option: growth
+    amc: hdfc
+    amfi_code: "149368"
+    aliases:
+      - HDFC Multi Cap Fund
+      - HDFC Multi Cap Fund Direct Growth
+      - HDFC Multi Cap
+      - multi cap
+      - multi-cap
+      - hdfc multi cap
+    reference_url: https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth
+    documents:
+      - doc_id: hdfc-multi-cap-groww
+        doc_type: scheme_page
+        url: https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth
+        use_for: *scheme_use_for
+
+  - scheme_id: icici-equity-income-direct-growth
+    scheme_name: ICICI Prudential Equity Income Fund
+    plan: direct
+    option: growth
+    amc: icici
+    amfi_code: "133054"
+    aliases:
+      - ICICI Prudential Equity Income Fund
+      - ICICI Prudential Equity Income Fund Direct Growth
+      - ICICI Prudential Equity Savings Fund
+      - ICICI Prudential Equity Savings Fund Direct Growth
+      - ICICI Equity Income
+      - ICICI Equity Savings
+      - icici equity income
+      - icici equity savings
+      - equity income fund
+      - equity savings fund
+    reference_url: https://groww.in/mutual-funds/icici-prudential-equity-i-come-fund-direct-growth
+    documents:
+      - doc_id: icici-equity-income-groww
+        doc_type: scheme_page
+        url: https://groww.in/mutual-funds/icici-prudential-equity-i-come-fund-direct-growth
+        use_for: *scheme_use_for
+
+  - scheme_id: icici-liquid-direct-growth
+    scheme_name: ICICI Prudential Liquid Fund
+    plan: direct
+    option: growth
+    amc: icici
+    amfi_code: "120197"
+    aliases:
+      - ICICI Prudential Liquid Fund
+      - ICICI Prudential Liquid Fund Direct Growth
+      - ICICI Prudential Liquid Fund Direct Plan Growth
+      - ICICI Prudential Liquid Fund Direct Plan-Growth
+      - ICICI Liquid
+      - icici liquid
+      - icici prudential liquid
+      - icici liquid fund
+    reference_url: https://groww.in/mutual-funds/icici-prudential-liquid-fund-direct-plan-growth
+    documents:
+      - doc_id: icici-liquid-groww
+        doc_type: scheme_page
+        url: https://groww.in/mutual-funds/icici-prudential-liquid-fund-direct-plan-growth
+        use_for: *scheme_use_for
+
+  - scheme_id: icici-aggressive-hybrid-direct-growth
+    scheme_name: ICICI Prudential Aggressive Hybrid Fund
+    plan: direct
+    option: growth
+    amc: icici
+    amfi_code: "120251"
+    aliases:
+      - ICICI Prudential Aggressive Hybrid Fund
+      - ICICI Prudential Aggressive Hybrid Fund Direct Growth
+      - ICICI Prudential Equity and Debt Fund
+      - ICICI Prudential Equity & Debt Fund
+      - ICICI Aggressive Hybrid
+      - icici aggressive hybrid
+      - icici equity and debt
+      - icici equity debt
+    reference_url: https://groww.in/mutual-funds/icici-prudential-aggressive-hybrid-fund-direct-growth
+    documents:
+      - doc_id: icici-aggressive-hybrid-groww
+        doc_type: scheme_page
+        url: https://groww.in/mutual-funds/icici-prudential-aggressive-hybrid-fund-direct-growth
+        use_for: *scheme_use_for
+
+  - scheme_id: icici-retirement-pure-equity-direct-growth
+    scheme_name: ICICI Prudential Retirement Fund - Pure Equity Plan
+    plan: direct
+    option: growth
+    amc: icici
+    amfi_code: "146349"
+    aliases:
+      - ICICI Prudential Retirement Fund Pure Equity Plan
+      - ICICI Prudential Retirement Fund - Pure Equity Plan
+      - ICICI Retirement Pure Equity
+      - icici retirement pure equity
+      - icici retirement fund
+    reference_url: https://groww.in/mutual-funds/icici-prudential-retirement-fund-pure-equity-plan-direct-growth
+    documents:
+      - doc_id: icici-retirement-pure-equity-groww
+        doc_type: scheme_page
+        url: https://groww.in/mutual-funds/icici-prudential-retirement-fund-pure-equity-plan-direct-growth
+        use_for: *scheme_use_for
+
+  - scheme_id: kotak-contra-direct-growth
+    scheme_name: Kotak Contra Fund
+    plan: direct
+    option: growth
+    amc: kotak
+    amfi_code: "119769"
+    aliases:
+      - Kotak Contra Fund
+      - Kotak Contra Fund Direct Growth
+      - Kotak Contra
+      - kotak contra
+    reference_url: https://groww.in/mutual-funds/kotak-contra-fund-direct-growth
+    documents:
+      - doc_id: kotak-contra-groww
+        doc_type: scheme_page
+        url: https://groww.in/mutual-funds/kotak-contra-fund-direct-growth
+        use_for: *scheme_use_for
+
+  - scheme_id: kotak-corporate-bond-direct-growth
+    scheme_name: Kotak Corporate Bond Fund
+    plan: direct
+    option: growth
+    amc: kotak
+    amfi_code: "133791"
+    aliases:
+      - Kotak Corporate Bond Fund
+      - Kotak Corporate Bond Fund Direct Growth
+      - Kotak Corporate Bond
+      - kotak corporate bond
+    reference_url: https://groww.in/mutual-funds/kotak-corporate-bond-fund-direct-growth
+    documents:
+      - doc_id: kotak-corporate-bond-groww
+        doc_type: scheme_page
+        url: https://groww.in/mutual-funds/kotak-corporate-bond-fund-direct-growth
+        use_for: *scheme_use_for
+
+  - scheme_id: kotak-floater-short-term-direct-growth
+    scheme_name: Kotak Floating Interest Rates Fund
+    plan: direct
+    option: growth
+    amc: kotak
+    amfi_code: "147269"
+    aliases:
+      - Kotak Floating Interest Rates Fund
+      - Kotak Floating Interest Rates Fund Direct Growth
+      - Kotak Floater Short Term
+      - Kotak Floater
+      - kotak floater
+      - kotak floating rate
+      - kotak floating interest
+    reference_url: https://groww.in/mutual-funds/kotak-floater-short-term-direct-growth
+    documents:
+      - doc_id: kotak-floater-groww
+        doc_type: scheme_page
+        url: https://groww.in/mutual-funds/kotak-floater-short-term-direct-growth
+        use_for: *scheme_use_for
+
+  - scheme_id: kotak-multi-cap-direct-growth
+    scheme_name: Kotak Multi Cap Fund
+    plan: direct
+    option: growth
+    amc: kotak
+    amfi_code: "149185"
+    aliases:
+      - Kotak Multi Cap Fund
+      - Kotak Multi Cap Fund Direct Growth
+      - Kotak Multi Cap
+      - kotak multi cap
+      - multi cap
+      - multi-cap
+    reference_url: https://groww.in/mutual-funds/kotak-multi-cap-fund-direct-growth
+    documents:
+      - doc_id: kotak-multi-cap-groww
+        doc_type: scheme_page
+        url: https://groww.in/mutual-funds/kotak-multi-cap-fund-direct-growth
+        use_for: *scheme_use_for
+
+  - scheme_id: kotak-pioneer-direct-growth
+    scheme_name: Kotak Pioneer Fund
+    plan: direct
+    option: growth
+    amc: kotak
+    amfi_code: "147727"
+    aliases:
+      - Kotak Pioneer Fund
+      - Kotak Pioneer Fund Direct Growth
+      - Kotak Pioneer
+      - kotak pioneer
+    reference_url: https://groww.in/mutual-funds/kotak-pioneer-fund-direct-growth
+    documents:
+      - doc_id: kotak-pioneer-groww
+        doc_type: scheme_page
+        url: https://groww.in/mutual-funds/kotak-pioneer-fund-direct-growth
+        use_for: *scheme_use_for
+
+# Refusal / PII cite one of the 14 Groww URLs (same allowlist). Not a second corpus.
+shared_documents:
+  - doc_id: groww-refusal-citation
+    doc_type: education
+    scheme_id: shared
+    url: https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth
+    use_for:
+      - refusal_citation
+      - pii_citation

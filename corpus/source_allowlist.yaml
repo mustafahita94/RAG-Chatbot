@@ -1,0 +1,6 @@
+# Hosts the offline fetcher may touch. Groww-only evidence corpus (option B).
+# AMC / AMFI / SEBI hosts are not allowlisted.
+
+hosts:
+  - groww.in
+  - www.groww.in

@@ -1,0 +1,77 @@
+"""FastAPI entrypoint — Phase 6 ask API + Stitch-based single-page UI."""
+
+from __future__ import annotations
+
+import logging
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from pydantic import BaseModel, Field
+
+from app.ask import ask
+from app.config import get_settings
+
+UI_DIR = Path(__file__).resolve().parent / "ui"
+INDEX_HTML = UI_DIR / "index.html"
+
+app = FastAPI(
+    title="Facts-Only Mutual Fund FAQ Assistant",
+    description=(
+        "Facts-only FAQ for 14 Direct Growth schemes across HDFC, "
+        "ICICI Prudential, and Kotak — official sources only. No investment advice."
+    ),
+    version="0.6.0",
+)
+
+
+class AskRequest(BaseModel):
+    """Public ask body — question only (architecture §10)."""
+
+    question: str = Field(..., min_length=1)
+
+
+class AskResponse(BaseModel):
+    """Public ask response (architecture §8)."""
+
+    kind: str
+    sentences: list[str]
+    citation: str
+    last_updated: str
+    disclaimer: str
+
+
+@app.on_event("startup")
+def _configure_logging() -> None:
+    # Ask path already logs kind/latency/scheme_id — never the raw question.
+    if not logging.getLogger().handlers:
+        logging.basicConfig(
+            level=logging.INFO,
+            format="%(levelname)s %(name)s: %(message)s",
+        )
+
+
+@app.get("/health")
+def health() -> dict[str, str]:
+    """Liveness check used by the Phase 0 exit gate."""
+    settings = get_settings()
+    return {
+        "status": "ok",
+        "chroma_path": str(settings.chroma_dir),
+        "chat_model": settings.chat_model,
+    }
+
+
+@app.get("/")
+def home() -> FileResponse:
+    """Serve the single-page UI (architecture §9)."""
+    if not INDEX_HTML.is_file():
+        raise HTTPException(status_code=500, detail="UI not found")
+    return FileResponse(INDEX_HTML, media_type="text/html; charset=utf-8")
+
+
+@app.post("/api/ask", response_model=AskResponse)
+def api_ask(body: AskRequest) -> AskResponse:
+    """Full ask pipeline — same function Phase 7 eval will call."""
+    result = ask(body.question)
+    return AskResponse(**result.to_api_dict())

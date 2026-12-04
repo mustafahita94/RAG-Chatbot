@@ -1,0 +1,112 @@
+# Daily offline corpus refresh for the Facts-Only Mutual Fund FAQ Assistant.
+# Runs fetch → parse → chunk → index, then embedding verification.
+#
+# Schedule: 10:30 AM IST (Asia/Kolkata). Also runnable manually from Actions.
+#
+# Activation: push this workflow to the repo default branch and enable Actions.
+# Scheduled runs only fire on the default branch.
+
+name: Daily corpus ingest
+
+on:
+  schedule:
+    # 10:30 AM India Standard Time every day
+    - cron: "30 10 * * *"
+      timezone: "Asia/Kolkata"
+  workflow_dispatch:
+    inputs:
+      skip_fetch:
+        description: "Reuse existing corpus/raw snapshots (skip download)"
+        type: boolean
+        default: false
+      force_index:
+        description: "Force full Chroma re-index even when fingerprints match"
+        type: boolean
+        default: false
+      skip_verify:
+        description: "Skip embedding verification after ingest"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-corpus-ingest
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    name: Fetch, index, verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    env:
+      # Embeddings stay local; no chat API key required for ingest / verify.
+      CHROMA_PATH: data/chroma
+      CHROMA_COLLECTION: mf_facts
+      EMBEDDING_MODEL: BAAI/bge-small-en-v1.5
+      BGE_QUERY_PREFIX: "true"
+      HF_HOME: ${{ github.workspace }}/.cache/huggingface
+      TRANSFORMERS_CACHE: ${{ github.workspace }}/.cache/huggingface
+      SENTENCE_TRANSFORMERS_HOME: ${{ github.workspace }}/.cache/sentence-transformers
+      # workflow_dispatch booleans; schedule runs leave these false
+      SKIP_FETCH: ${{ inputs.skip_fetch == true }}
+      FORCE_INDEX: ${{ inputs.force_index == true }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Cache embedding models
+        uses: actions/cache@v4
+        with:
+          path: |
+            .cache/huggingface
+            .cache/sentence-transformers
+          key: embeddings-${{ runner.os }}-bge-small-en-v1.5-${{ hashFiles('requirements.txt') }}
+          restore-keys: |
+            embeddings-${{ runner.os }}-bge-small-en-v1.5-
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run scheduled ingest
+        run: bash scripts/scheduled_ingest.sh
+
+      - name: Upload ingest reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ingest-reports-${{ github.run_id }}
+          path: |
+            corpus/raw/_fetch_report.json
+            corpus/raw/_parse_report.json
+            corpus/raw/_chunk_report.json
+            data/chroma/index_manifest.json
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Upload refreshed Chroma index
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chroma-mf-facts-${{ github.run_id }}
+          path: data/chroma/
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Verify embeddings
+        if: >-
+          success() &&
+          !(github.event_name == 'workflow_dispatch' && inputs.skip_verify)
+        run: python eval/verify_embeddings.py

@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mutual Fund Facts Assistant</title>
+  <meta name="description" content="Facts-only FAQ for 14 Direct Growth schemes across HDFC, ICICI Prudential, and Kotak. Groww scheme pages only. No investment advice.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "trust-bg": "#E9F1EF",
+        "trust-border": "#B7CFC9",
+        "on-trust": "#0F3D38",
+        "caution-bg": "#F8F2EC",
+        "caution-border": "#DEC8B8",
+        "on-caution": "#5E2E19",
+        "protective-bg": "#F6ECEA",
+        "protective-border": "#D8B6AF",
+        "on-protective": "#6B1D1A",
+        "light-primary": "#00433E",
+        "light-on-primary": "#FFFFFF",
+        "light-primary-container": "#0F5C56",
+        "light-on-primary-container": "#FFFFFF",
+        "light-secondary": "#4B6360",
+        "light-on-secondary": "#FFFFFF",
+        "light-secondary-container": "#DCE8E5",
+        "light-on-secondary-container": "#1D3532",
+        "light-tertiary": "#5E2E19",
+        "light-on-tertiary": "#FFFFFF",
+        "light-tertiary-container": "#F8F2EC",
+        "light-on-tertiary-container": "#5E2E19",
+        "light-error": "#8C1D18",
+        "light-on-error": "#FFFFFF",
+        "light-error-container": "#F6ECEA",
+        "light-on-error-container": "#6B1D1A",
+        "light-background": "#F8F7F4",
+        "light-on-background": "#131C26",
+        "light-surface": "#F8F7F4",
+        "light-surface-dim": "#E6E3DC",
+        "light-surface-bright": "#FFFFFF",
+        "light-surface-container-lowest": "#FFFFFF",
+        "light-surface-container-low": "#F3F1EC",
+        "light-surface-container": "#ECEAE3",
+        "light-surface-container-high": "#E4E1D9",
+        "light-surface-container-highest": "#DDD9D0",
+        "light-on-surface": "#131C26",
+        "light-surface-variant": "#E3E5E1",
+        "light-on-surface-variant": "#3F4947",
+        "light-outline": "#666E6C",
+        "light-outline-variant": "#D5D2CA",
+        "light-inverse-surface": "#28313B",
+        "light-inverse-on-surface": "#F3F1EC",
+        "light-inverse-primary": "#90D3CB",
+      },
+      borderRadius: {
+        sm: "4px",
+        DEFAULT: "6px",
+        md: "8px",
+        lg: "12px",
+        full: "9999px",
+      },
+      spacing: {
+        "gutter-xs": "4px",
+        "gutter-sm": "8px",
+        "gutter-md": "16px",
+        "gutter-lg": "24px",
+        "gutter-xl": "32px",
+        section: "40px",
+        "page-margin": "24px",
+      },
+      fontFamily: {
+        display: ['"Crimson Pro"', "Georgia", "serif"],
+        headline: ['"PT Sans"', "sans-serif"],
+        title: ['"PT Sans"', "sans-serif"],
+        body: ['"PT Sans"', "sans-serif"],
+        label: ['"PT Sans"', "sans-serif"],
+        mono: ['"Source Code Pro"', "ui-monospace", "monospace"],
+      },
+      fontSize: {
+        "display-lg": ["40px", { lineHeight: "46px", letterSpacing: "-0.5px", fontWeight: "600" }],
+        "display-lg-mobile": ["30px", { lineHeight: "36px", letterSpacing: "-0.25px", fontWeight: "600" }],
+        "headline-md": ["20px", { lineHeight: "28px", letterSpacing: "-0.1px", fontWeight: "700" }],
+        "title-md": ["16px", { lineHeight: "24px", letterSpacing: "0px", fontWeight: "700" }],
+        "body-lg": ["17px", { lineHeight: "27px", letterSpacing: "0px", fontWeight: "400" }],
+        "body-md": ["15px", { lineHeight: "23px", letterSpacing: "0px", fontWeight: "400" }],
+        "body-sm": ["13px", { lineHeight: "19px", letterSpacing: "0px", fontWeight: "400" }],
+        "label-lg": ["15px", { lineHeight: "20px", letterSpacing: "0.1px", fontWeight: "700" }],
+        "label-md": ["13px", { lineHeight: "18px", letterSpacing: "0.2px", fontWeight: "700" }],
+        "label-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.25px", fontWeight: "700" }],
+        "mono-sm": ["12px", { lineHeight: "16px", letterSpacing: "0px", fontWeight: "500" }],
+      },
+      transitionDuration: {
+        "state-change": "100ms",
+        "surface-enter": "180ms",
+        "surface-exit": "120ms",
+      },
+      transitionTimingFunction: {
+        "state-change": "ease-out",
+        "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+        "surface-exit": "ease-in",
+      },
+    },
+  },
+};
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600&amp;family=PT+Sans:wght@400;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    }
+    .paper-ground {
+      background-image: radial-gradient(rgba(19, 28, 38, 0.055) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    @keyframes fadeEnter {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .answer-enter {
+      animation: fadeEnter 180ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    @keyframes indeterminateSlide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(300%); }
+    }
+    .progress-bar-indeterminate {
+      animation: indeterminateSlide 1.6s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .answer-enter { animation: none; }
+      .progress-bar-indeterminate {
+        animation: none;
+        transform: translateX(0);
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased paper-ground">
+  <div class="min-h-screen flex flex-col justify-between">
+    <main class="w-full max-w-[780px] mx-auto px-4 sm:px-6 py-8 sm:py-10 flex flex-col gap-6">
+
+      <!-- 1. HEADER / BRAND -->
+      <header class="flex flex-col gap-2">
+        <div class="flex items-center gap-2.5 text-light-primary">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">account_balance</span>
+          <span class="font-label text-label-sm uppercase tracking-wider text-light-primary">Investor Education &amp; Scheme Facts</span>
+        </div>
+        <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-light-on-surface text-balance">
+          Mutual Fund Facts Assistant
+        </h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+          Answers factual questions about 14 Direct Growth schemes from their Groww pages only — covering HDFC Mutual Fund, ICICI Prudential Mutual Fund, and Kotak Mahindra Mutual Fund.
+        </p>
+      </header>
+
+      <!-- 2. ALWAYS-VISIBLE DISCLAIMER -->
+      <div role="region" aria-label="Compliance disclaimer" class="flex items-center gap-3 px-4 py-3 rounded border border-trust-border bg-trust-bg text-on-trust">
+        <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">verified_user</span>
+        <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+          <strong class="font-label text-label-lg text-on-trust">Facts-only. No investment advice.</strong>
+          <span class="font-body text-body-sm text-on-trust">No recommendations, comparisons, or return calculations.</span>
+        </div>
+      </div>
+
+      <!-- 3. SCOPE ROSTER -->
+      <section aria-label="Covered mutual fund schemes" class="rounded-md border border-light-outline-variant bg-light-surface-container-low px-5 py-4 flex flex-col gap-3">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="font-label text-label-md text-light-on-surface">Covered scope: 14 Direct Growth schemes</h2>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Informational roster only</span>
+        </div>
+        <dl class="grid grid-cols-1 gap-2.5">
+          <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+            <dt class="font-label text-label-sm text-light-on-surface min-w-[132px]">HDFC Mutual Fund</dt>
+            <dd class="font-body text-body-sm text-light-on-surface-variant">
+              Mid Cap · Small Cap · Large Cap · Silver ETF FoF · Multi Cap <span class="text-light-outline">(all Direct Growth)</span>
+            </dd>
+          </div>
+          <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1 border-t border-light-outline-variant pt-2">
+            <dt class="font-label text-label-sm text-light-on-surface min-w-[132px]">ICICI Prudential</dt>
+            <dd class="font-body text-body-sm text-light-on-surface-variant">
+              Equity Income · Liquid · Aggressive Hybrid · Retirement Pure Equity <span class="text-light-outline">(all Direct Growth)</span>
+            </dd>
+          </div>
+          <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1 border-t border-light-outline-variant pt-2">
+            <dt class="font-label text-label-sm text-light-on-surface min-w-[132px]">Kotak Mahindra</dt>
+            <dd class="font-body text-body-sm text-light-on-surface-variant">
+              Contra · Corporate Bond · Floater / Floating Interest · Multi Cap · Pioneer <span class="text-light-outline">(all Direct Growth)</span>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- 4. EXAMPLE QUESTIONS -->
+      <section aria-label="Example questions" class="flex flex-col gap-2.5">
+        <h2 class="font-label text-label-md text-light-on-surface-variant">Example factual questions</h2>
+        <div id="example-chips" class="flex flex-wrap items-center gap-2">
+          <button type="button" data-example class="example-chip inline-flex items-center text-left min-h-[40px] px-3.5 py-2 rounded-full border border-light-outline-variant bg-light-surface-bright text-light-on-surface-variant font-body text-body-sm transition-colors duration-state-change ease-state-change hover:border-light-primary hover:text-light-primary hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-light-outline-variant disabled:hover:text-light-on-surface-variant">
+            What is the expense ratio of HDFC Mid Cap Fund Direct Growth?
+          </button>
+          <button type="button" data-example class="example-chip inline-flex items-center text-left min-h-[40px] px-3.5 py-2 rounded-full border border-light-outline-variant bg-light-surface-bright text-light-on-surface-variant font-body text-body-sm transition-colors duration-state-change ease-state-change hover:border-light-primary hover:text-light-primary hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-light-outline-variant disabled:hover:text-light-on-surface-variant">
+            What is the exit load of ICICI Prudential Aggressive Hybrid Fund Direct Growth?
+          </button>
+          <button type="button" data-example class="example-chip inline-flex items-center text-left min-h-[40px] px-3.5 py-2 rounded-full border border-light-outline-variant bg-light-surface-bright text-light-on-surface-variant font-body text-body-sm transition-colors duration-state-change ease-state-change hover:border-light-primary hover:text-light-primary hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-light-outline-variant disabled:hover:text-light-on-surface-variant">
+            What is the minimum SIP amount for Kotak Contra Fund Direct Growth?
+          </button>
+        </div>
+      </section>
+
+      <!-- 5. ASK CONTROLS -->
+      <form id="ask-form" class="flex flex-col gap-2" novalidate>
+        <div class="flex flex-col sm:flex-row sm:items-end gap-3">
+          <label class="flex-1 flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface">Ask a question</span>
+            <input
+              id="question-input"
+              name="question"
+              type="text"
+              autocomplete="off"
+              spellcheck="true"
+              placeholder="Ask a factual question about one scheme…"
+              aria-describedby="question-helper"
+              class="w-full min-h-[48px] px-4 py-3 rounded border border-light-outline-variant bg-light-surface-bright text-light-on-surface placeholder:text-light-outline font-body text-body-md transition-colors duration-state-change ease-state-change focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none disabled:bg-light-surface-container-low disabled:text-light-on-surface-variant disabled:cursor-not-allowed"
+            >
+          </label>
+          <button
+            id="ask-submit-btn"
+            type="submit"
+            class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg shrink-0 transition-colors duration-state-change ease-state-change hover:bg-light-primary-container active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-light-primary disabled:active:translate-y-0"
+          >
+            <span id="ask-submit-label">Get facts</span>
+          </button>
+        </div>
+        <span id="question-helper" class="font-body text-body-sm text-light-on-surface-variant">
+          Name one scheme. One fact. Official sources only.
+        </span>
+      </form>
+
+      <!-- 6. ANSWER PANEL -->
+      <section id="answer-region" aria-live="polite" aria-busy="false" aria-label="Answer region">
+        <div class="rounded-md border border-dashed border-light-outline-variant bg-light-surface-container-low px-6 py-8 flex items-center gap-4">
+          <span class="material-symbols-outlined text-[24px] text-light-outline shrink-0" aria-hidden="true">menu_book</span>
+          <div class="flex flex-col gap-1">
+            <h3 class="font-title text-title-md text-light-on-surface">No question asked yet</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Select an example question above or ask about a specific scheme’s expense ratio, exit load, minimum SIP, or benchmark from the indexed Groww scheme pages.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="w-full border-t border-light-outline-variant bg-light-surface-container-low">
+      <div class="w-full max-w-[780px] mx-auto px-4 sm:px-6 py-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+        <p class="font-body text-body-sm text-light-on-surface-variant">
+          Questions are not stored. No accounts. Official sources only.
+        </p>
+        <p class="font-label text-label-sm text-light-on-surface-variant">
+          Facts-only. No investment advice. · Sources limited to the 14 Groww scheme pages.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+(function () {
+  "use strict";
+
+  var form = document.getElementById("ask-form");
+  var input = document.getElementById("question-input");
+  var submitBtn = document.getElementById("ask-submit-btn");
+  var submitLabel = document.getElementById("ask-submit-label");
+  var region = document.getElementById("answer-region");
+  var exampleChips = document.querySelectorAll("[data-example]");
+  var idleHtml = region.innerHTML;
+  var requestId = 0;
+
+  var KIND_META = {
+    factual: {
+      title: "Verified from Groww scheme pages",
+      icon: "description",
+      shell: "rounded-md border border-light-outline-variant bg-light-surface-bright overflow-hidden",
+      header: "px-6 pt-5 pb-3 border-b border-light-outline-variant flex items-center justify-between gap-3",
+      iconClass: "text-light-primary",
+      titleClass: "text-light-primary",
+      footerBorder: "border-light-outline-variant",
+    },
+    refusal: {
+      title: "Outside factual scope",
+      icon: "policy",
+      shell: "rounded-md border border-caution-border bg-caution-bg overflow-hidden",
+      header: "px-6 pt-5 pb-3 border-b border-caution-border flex items-center gap-2",
+      iconClass: "text-on-caution",
+      titleClass: "text-on-caution",
+      footerBorder: "border-caution-border",
+    },
+    performance: {
+      title: "Performance not calculated here",
+      icon: "show_chart",
+      shell: "rounded-md border border-caution-border bg-caution-bg overflow-hidden",
+      header: "px-6 pt-5 pb-3 border-b border-caution-border flex items-center gap-2",
+      iconClass: "text-on-caution",
+      titleClass: "text-on-caution",
+      footerBorder: "border-caution-border",
+    },
+    abstain: {
+      title: "Not stated in indexed documents",
+      icon: "info",
+      shell: "rounded-md border border-light-outline-variant bg-light-surface-bright overflow-hidden",
+      header: "px-6 pt-5 pb-3 border-b border-light-outline-variant flex items-center gap-2",
+      iconClass: "text-light-secondary",
+      titleClass: "text-light-secondary",
+      footerBorder: "border-light-outline-variant",
+    },
+    pii: {
+      title: "Personal information not accepted",
+      icon: "shield_lock",
+      shell: "rounded-md border border-protective-border bg-protective-bg overflow-hidden",
+      header: "px-6 pt-5 pb-3 border-b border-protective-border flex items-center gap-2",
+      iconClass: "text-on-protective",
+      titleClass: "text-on-protective",
+      footerBorder: "border-protective-border",
+    },
+  };
+
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatDate(iso) {
+    if (!iso) return "";
+    var match = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!match) return escapeHtml(iso);
+    var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    var month = months[Number(match[2]) - 1] || match[2];
+    return Number(match[3]) + " " + month + " " + match[1];
+  }
+
+  function amcLabelFromCitation(url) {
+    var host = "";
+    try {
+      host = new URL(url).hostname.toLowerCase();
+    } catch (err) {
+      return "";
+    }
+    if (host.indexOf("groww") !== -1) return "Groww";
+    if (host.indexOf("hdfcfund") !== -1) return "HDFC Mutual Fund";
+    if (host.indexOf("icicipruamc") !== -1) return "ICICI Prudential";
+    if (host.indexOf("kotakmf") !== -1) return "Kotak Mahindra";
+    if (host.indexOf("amfiindia") !== -1) return "AMFI";
+    if (host.indexOf("sebi.gov") !== -1) return "SEBI";
+    return "";
+  }
+
+  function setBusy(busy) {
+    region.setAttribute("aria-busy", busy ? "true" : "false");
+    input.disabled = busy;
+    submitBtn.disabled = busy;
+    submitLabel.textContent = busy ? "Looking up…" : "Get facts";
+    exampleChips.forEach(function (chip) {
+      chip.disabled = busy;
+    });
+  }
+
+  function renderIdle() {
+    region.innerHTML = idleHtml;
+  }
+
+  function renderLoading() {
+    region.innerHTML =
+      '<div class="rounded-md border border-light-outline-variant bg-light-surface-bright overflow-hidden answer-enter">' +
+      '  <div class="w-full h-1 bg-light-surface-container overflow-hidden" role="progressbar" aria-label="Looking up official documents">' +
+      '    <div class="w-1/3 h-full bg-light-primary progress-bar-indeterminate"></div>' +
+      "  </div>" +
+      '  <div class="px-6 py-7 flex items-center gap-3.5">' +
+      '    <span class="material-symbols-outlined text-[22px] text-light-primary shrink-0" aria-hidden="true">manage_search</span>' +
+      '    <div class="flex flex-col gap-0.5">' +
+      '      <p class="font-title text-title-md text-light-on-surface">Looking up official documents…</p>' +
+      '      <p class="font-body text-body-sm text-light-on-surface-variant">Checking AMC scheme information documents and monthly factsheets.</p>' +
+      "    </div>" +
+      "  </div>" +
+      "</div>";
+  }
+
+  function renderError(message) {
+    region.innerHTML =
+      '<article class="answer-enter rounded-md border border-protective-border bg-protective-bg overflow-hidden">' +
+      '  <header class="px-6 pt-5 pb-3 border-b border-protective-border flex items-center gap-2">' +
+      '    <span class="material-symbols-outlined text-[18px] text-on-protective" aria-hidden="true">error</span>' +
+      '    <h3 class="font-label text-label-md text-on-protective">Could not reach the assistant</h3>' +
+      "  </header>" +
+      '  <div class="px-6 py-5">' +
+      '    <p class="font-body text-body-lg text-light-on-surface text-pretty">' +
+      escapeHtml(message) +
+      "</p>" +
+      "  </div>" +
+      "</article>";
+  }
+
+  function abstainTitle(sentences) {
+    var text = (Array.isArray(sentences) ? sentences : []).join(" ").toLowerCase();
+    if (text.indexOf("not among the 14") !== -1 || text.indexOf("not among the fourteen") !== -1) {
+      return "Scheme not in this assistant";
+    }
+    if (text.indexOf("does not provide live") !== -1 || text.indexOf("current nav") !== -1) {
+      return "Live NAV not available here";
+    }
+    if (text.indexOf("name an amc") !== -1) {
+      return "AMC required";
+    }
+    return "Not stated in indexed documents";
+  }
+
+  function renderAnswer(payload) {
+    var kind = payload.kind || "abstain";
+    var meta = KIND_META[kind] || KIND_META.abstain;
+    var sentences = Array.isArray(payload.sentences) ? payload.sentences : [];
+    var citation = payload.citation || "";
+    var lastUpdated = payload.last_updated || "";
+    var amcLabel = kind === "factual" ? amcLabelFromCitation(citation) : "";
+    var title = kind === "abstain" ? abstainTitle(sentences) : meta.title;
+
+    var prose = sentences
+      .map(function (sentence) {
+        return (
+          '<p class="font-body text-body-lg text-light-on-surface text-pretty">' +
+          escapeHtml(sentence) +
+          "</p>"
+        );
+      })
+      .join("");
+
+    if (!prose) {
+      prose =
+        '<p class="font-body text-body-lg text-light-on-surface text-pretty">No answer text was returned.</p>';
+    }
+
+    var sourceBlock = "";
+    if (citation) {
+      sourceBlock =
+        '<div class="pt-1 flex flex-wrap items-baseline gap-2 min-w-0">' +
+        '<span class="font-label text-label-md text-light-on-surface-variant">Source:</span>' +
+        '<a href="' +
+        escapeHtml(citation) +
+        '" target="_blank" rel="noopener noreferrer" aria-label="Open official source (opens in new tab)" class="inline-flex items-center gap-1.5 min-w-0 break-all font-body text-body-md text-light-primary underline underline-offset-4 hover:text-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">' +
+        "<span>" +
+        escapeHtml(citation) +
+        "</span>" +
+        '<span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">open_in_new</span>' +
+        "</a>" +
+        "</div>";
+    }
+
+    var footer = "";
+    if (lastUpdated) {
+      footer =
+        '<footer class="px-6 py-3 bg-light-surface-container-low border-t ' +
+        meta.footerBorder +
+        '">' +
+        '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Last updated from sources: ' +
+        formatDate(lastUpdated) +
+        "</span>" +
+        "</footer>";
+    }
+
+    var amcBadge = amcLabel
+      ? '<span class="font-label text-label-sm text-light-on-surface-variant">' +
+        escapeHtml(amcLabel) +
+        "</span>"
+      : "";
+
+    region.innerHTML =
+      '<article class="answer-enter ' +
+      meta.shell +
+      '">' +
+      '<header class="' +
+      meta.header +
+      '">' +
+      '<div class="flex items-center gap-2">' +
+      '<span class="material-symbols-outlined text-[18px] ' +
+      meta.iconClass +
+      '" aria-hidden="true">' +
+      meta.icon +
+      "</span>" +
+      '<h3 class="font-label text-label-md ' +
+      meta.titleClass +
+      '">' +
+      escapeHtml(title) +
+      "</h3>" +
+      "</div>" +
+      amcBadge +
+      "</header>" +
+      '<div class="px-6 py-5 flex flex-col gap-4">' +
+      prose +
+      sourceBlock +
+      "</div>" +
+      footer +
+      "</article>";
+  }
+
+  async function submitQuestion(question) {
+    var q = String(question || "").trim();
+    if (!q) {
+      input.focus();
+      return;
+    }
+
+    input.value = q;
+    var currentId = ++requestId;
+    setBusy(true);
+    renderLoading();
+
+    try {
+      var response = await fetch("/api/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: q }),
+      });
+
+      if (currentId !== requestId) return;
+
+      if (!response.ok) {
+        var detail = "Request failed (" + response.status + "). Please try again.";
+        try {
+          var errBody = await response.json();
+          if (errBody && errBody.detail) {
+            detail = typeof errBody.detail === "string" ? errBody.detail : detail;
+          }
+        } catch (ignore) {}
+        renderError(detail);
+        return;
+      }
+
+      var payload = await response.json();
+      if (currentId !== requestId) return;
+      renderAnswer(payload);
+    } catch (err) {
+      if (currentId !== requestId) return;
+      renderError("Network error. Confirm the app is running, then try again.");
+    } finally {
+      if (currentId === requestId) {
+        setBusy(false);
+      }
+    }
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    submitQuestion(input.value);
+  });
+
+  exampleChips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      var text = chip.textContent.trim();
+      submitQuestion(text);
+    });
+  });
+})();
+  </script>
+</body>
+</html>

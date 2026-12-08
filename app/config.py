@@ -47,6 +47,14 @@ class Settings(BaseSettings):
     scheme_catalog_path: Path = PROJECT_ROOT / "corpus" / "scheme_catalog.yaml"
     source_allowlist_path: Path = PROJECT_ROOT / "corpus" / "source_allowlist.yaml"
 
+    # Deployment (Vercel frontend + Railway API)
+    # Comma-separated exact origins, e.g. https://my-app.vercel.app
+    cors_origins: str = ""
+    # Regex for preview / wildcard hosts (default: any *.vercel.app)
+    cors_origin_regex: str = r"https://.*\.vercel\.app"
+    # When false, GET / returns a short API-only message (production on Railway)
+    serve_ui: bool = True
+
     @property
     def chroma_dir(self) -> Path:
         path = Path(self.chroma_path)
@@ -57,6 +65,10 @@ class Settings(BaseSettings):
     @property
     def has_chat_credentials(self) -> bool:
         return bool((self.openai_api_key or "").strip())
+
+    @property
+    def cors_origin_list(self) -> list[str]:
+        return [part.strip() for part in self.cors_origins.split(",") if part.strip()]
 
 
 @lru_cache

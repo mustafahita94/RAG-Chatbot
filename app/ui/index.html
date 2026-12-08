@@ -519,6 +519,17 @@ globalThis.tailwind.config = {
       "</article>";
   }
 
+  // Build injects API host in the next line; unreplaced token → same-origin /api/ask.
+  var API_BASE_URL = "__API_BASE_URL__";
+  if (!API_BASE_URL || API_BASE_URL === "__API_BASE_URL__") {
+    API_BASE_URL = "";
+  }
+  API_BASE_URL = String(API_BASE_URL).replace(/\/$/, "");
+
+  function askEndpoint() {
+    return API_BASE_URL ? API_BASE_URL + "/api/ask" : "/api/ask";
+  }
+
   async function submitQuestion(question) {
     var q = String(question || "").trim();
     if (!q) {
@@ -532,7 +543,7 @@ globalThis.tailwind.config = {
     renderLoading();
 
     try {
-      var response = await fetch("/api/ask", {
+      var response = await fetch(askEndpoint(), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question: q }),

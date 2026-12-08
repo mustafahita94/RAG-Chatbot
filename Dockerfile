@@ -1,0 +1,33 @@
+# Railway API — FastAPI + Chroma + local bge-small embeddings
+FROM python:3.11-slim
+
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    CHROMA_PATH=/data/chroma \
+    HF_HOME=/app/.cache/huggingface \
+    SERVE_UI=false \
+    CORS_ORIGIN_REGEX=https://.*\.vercel\.app
+
+# System deps sometimes needed by chromadb / tokenizers
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+# CPU torch first so sentence-transformers does not pull a CUDA wheel
+RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch \
+    && pip install --no-cache-dir -r requirements.txt
+
+COPY app ./app
+COPY corpus/scheme_catalog.yaml corpus/source_allowlist.yaml ./corpus/
+
+# Warm the embedder into the image so first ask after sleep skips HF download
+RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('BAAI/bge-small-en-v1.5')"
+
+EXPOSE 8000
+
+# Railway injects PORT; shell form required for expansion
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

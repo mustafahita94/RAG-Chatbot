@@ -6,7 +6,8 @@ import logging
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
 
 from app.ask import ask
@@ -23,6 +24,25 @@ app = FastAPI(
     ),
     version="0.6.0",
 )
+
+
+def _configure_cors() -> None:
+    settings = get_settings()
+    origins = settings.cors_origin_list
+    origin_regex = (settings.cors_origin_regex or "").strip() or None
+    if not origins and not origin_regex:
+        return
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=origins or [],
+        allow_origin_regex=origin_regex,
+        allow_credentials=False,
+        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_headers=["Content-Type", "Accept"],
+    )
+
+
+_configure_cors()
 
 
 class AskRequest(BaseModel):
@@ -53,18 +73,28 @@ def _configure_logging() -> None:
 
 @app.get("/health")
 def health() -> dict[str, str]:
-    """Liveness check used by the Phase 0 exit gate."""
+    """Liveness check used by the Phase 0 exit gate / Railway healthcheck."""
     settings = get_settings()
     return {
         "status": "ok",
         "chroma_path": str(settings.chroma_dir),
         "chat_model": settings.chat_model,
+        "serve_ui": str(settings.serve_ui).lower(),
     }
 
 
 @app.get("/")
-def home() -> FileResponse:
-    """Serve the single-page UI (architecture §9)."""
+def home() -> FileResponse | JSONResponse:
+    """Serve the single-page UI, or an API-only stub when SERVE_UI=false."""
+    settings = get_settings()
+    if not settings.serve_ui:
+        return JSONResponse(
+            {
+                "service": "facts-only-mf-faq",
+                "message": "API only. Use POST /api/ask. UI is hosted separately.",
+                "health": "/health",
+            }
+        )
     if not INDEX_HTML.is_file():
         raise HTTPException(status_code=500, detail="UI not found")
     return FileResponse(INDEX_HTML, media_type="text/html; charset=utf-8")

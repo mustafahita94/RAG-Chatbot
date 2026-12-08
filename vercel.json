@@ -1,0 +1,6 @@
+{
+  "buildCommand": "python scripts/build_frontend.py",
+  "outputDirectory": "frontend/dist",
+  "framework": null,
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}

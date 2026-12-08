@@ -38,7 +38,7 @@ def main() -> int:
     if not api_base:
         print(
             "warning: API_BASE_URL is empty — Vercel UI will call relative /api/ask "
-            "(set API_BASE_URL to the Railway URL for split deploy).",
+            "(set API_BASE_URL to the Render URL for split deploy).",
             file=sys.stderr,
         )
     return 0

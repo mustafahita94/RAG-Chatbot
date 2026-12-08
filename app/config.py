@@ -47,12 +47,12 @@ class Settings(BaseSettings):
     scheme_catalog_path: Path = PROJECT_ROOT / "corpus" / "scheme_catalog.yaml"
     source_allowlist_path: Path = PROJECT_ROOT / "corpus" / "source_allowlist.yaml"
 
-    # Deployment (Vercel frontend + Railway API)
+    # Deployment (Vercel frontend + Render API)
     # Comma-separated exact origins, e.g. https://my-app.vercel.app
     cors_origins: str = ""
     # Regex for preview / wildcard hosts (default: any *.vercel.app)
     cors_origin_regex: str = r"https://.*\.vercel\.app"
-    # When false, GET / returns a short API-only message (production on Railway)
+    # When false, GET / returns a short API-only message (production on Render)
     serve_ui: bool = True
 
     @property

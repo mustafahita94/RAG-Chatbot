@@ -1,0 +1,24 @@
+# Render Blueprint — FastAPI backend (Vercel hosts the UI)
+# Dashboard: New → Blueprint → connect this repo, or create a Web Service manually.
+services:
+  - type: web
+    name: rag-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: CHROMA_PATH
+        value: /app/data/chroma
+      - key: SERVE_UI
+        value: "false"
+      - key: CORS_ORIGIN_REGEX
+        value: https://.*\.vercel\.app
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: OPENAI_BASE_URL
+        sync: false
+      - key: CHAT_MODEL
+        sync: false

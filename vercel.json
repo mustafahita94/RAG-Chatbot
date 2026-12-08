@@ -1,6 +1,7 @@
 {
   "buildCommand": "python scripts/build_frontend.py",
   "outputDirectory": "frontend/dist",
+  "installCommand": "echo \"no install\"",
   "framework": null,
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }

@@ -73,7 +73,7 @@ def _configure_logging() -> None:
 
 @app.get("/health")
 def health() -> dict[str, str]:
-    """Liveness check used by the Phase 0 exit gate / Railway healthcheck."""
+    """Liveness check used by the Phase 0 exit gate / Render health check."""
     settings = get_settings()
     return {
         "status": "ok",

@@ -22,8 +22,8 @@ htmlcov
 Thumbs.db
 .cache
 *.pt
-*.bin
 corpus/raw
+# Local working index only — image bakes from deploy/chroma
 data/chroma
 frontend/dist
 stitch_mutual_fund_facts_assistant_ui

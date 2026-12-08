@@ -112,6 +112,14 @@ Workflow [`.github/workflows/daily-ingest.yml`](.github/workflows/daily-ingest.y
 
 **Enable it:** push the repo to GitHub on the **default branch**, turn on Actions, then use **Actions → Daily corpus ingest → Run workflow** for a dry run. After a green run, download the `chroma-mf-facts-*` artifact into local `data/chroma/` if you want the refreshed index offline.
 
+For **Render Free** deploys, refresh the baked index with:
+
+```powershell
+python scripts/sync_chroma_deploy.py
+```
+
+Then commit `deploy/chroma/` and redeploy. See [deployment-plan.md](deployment-plan.md) for Vercel + Render rollout.
+
 Local Windows equivalent:
 
 ```powershell
@@ -149,9 +157,10 @@ Local Windows equivalent:
 
 ```text
 app/                 # FastAPI, ask pipeline, policy, RAG, ingest
-app/ui/index.html    # Single-page UI
+app/ui/index.html    # Single-page UI (local / same-origin)
 corpus/              # Catalog, allowlist, raw snapshots (gitignored content)
-data/chroma/         # Local vector index (gitignored)
+data/chroma/         # Local working vector index (gitignored)
+deploy/chroma/       # Committed Chroma snapshot baked into Render image
 eval/
   golden.yaml
   run_eval.py
@@ -159,8 +168,12 @@ eval/
 .github/workflows/
   daily-ingest.yml       # 10:30 AM IST corpus refresh
 scripts/
+  build_frontend.py      # Vercel static build (injects API_BASE_URL)
+  sync_chroma_deploy.py  # data/chroma → deploy/chroma
   scheduled_ingest.sh    # CI / Linux daily ingest
   scheduled_ingest.ps1   # Windows local daily ingest
+render.yaml              # Render Blueprint (API)
+vercel.json              # Vercel static UI
 ```
 
 ## Disclaimer

@@ -83,7 +83,7 @@ def health() -> dict[str, str]:
     }
 
 
-@app.get("/")
+@app.get("/", response_model=None)
 def home() -> FileResponse | JSONResponse:
     """Serve the single-page UI, or an API-only stub when SERVE_UI=false."""
     settings = get_settings()

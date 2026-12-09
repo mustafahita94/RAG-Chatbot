@@ -13,104 +13,73 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        "trust-bg": "#E9F1EF",
-        "trust-border": "#B7CFC9",
-        "on-trust": "#0F3D38",
-        "caution-bg": "#F8F2EC",
-        "caution-border": "#DEC8B8",
-        "on-caution": "#5E2E19",
-        "protective-bg": "#F6ECEA",
-        "protective-border": "#D8B6AF",
-        "on-protective": "#6B1D1A",
-        "light-primary": "#00433E",
-        "light-on-primary": "#FFFFFF",
-        "light-primary-container": "#0F5C56",
-        "light-on-primary-container": "#FFFFFF",
-        "light-secondary": "#4B6360",
-        "light-on-secondary": "#FFFFFF",
-        "light-secondary-container": "#DCE8E5",
-        "light-on-secondary-container": "#1D3532",
-        "light-tertiary": "#5E2E19",
-        "light-on-tertiary": "#FFFFFF",
-        "light-tertiary-container": "#F8F2EC",
-        "light-on-tertiary-container": "#5E2E19",
-        "light-error": "#8C1D18",
-        "light-on-error": "#FFFFFF",
-        "light-error-container": "#F6ECEA",
-        "light-on-error-container": "#6B1D1A",
-        "light-background": "#F8F7F4",
-        "light-on-background": "#131C26",
-        "light-surface": "#F8F7F4",
-        "light-surface-dim": "#E6E3DC",
-        "light-surface-bright": "#FFFFFF",
-        "light-surface-container-lowest": "#FFFFFF",
-        "light-surface-container-low": "#F3F1EC",
-        "light-surface-container": "#ECEAE3",
-        "light-surface-container-high": "#E4E1D9",
-        "light-surface-container-highest": "#DDD9D0",
-        "light-on-surface": "#131C26",
-        "light-surface-variant": "#E3E5E1",
-        "light-on-surface-variant": "#3F4947",
-        "light-outline": "#666E6C",
-        "light-outline-variant": "#D5D2CA",
-        "light-inverse-surface": "#28313B",
-        "light-inverse-on-surface": "#F3F1EC",
-        "light-inverse-primary": "#90D3CB",
-      },
-      borderRadius: {
-        sm: "4px",
-        DEFAULT: "6px",
-        md: "8px",
-        lg: "12px",
-        full: "9999px",
-      },
-      spacing: {
-        "gutter-xs": "4px",
-        "gutter-sm": "8px",
-        "gutter-md": "16px",
-        "gutter-lg": "24px",
-        "gutter-xl": "32px",
-        section: "40px",
-        "page-margin": "24px",
+        ink: "#140A05",
+        "ink-soft": "#1A0E08",
+        ember: "#FF5B14",
+        flame: "#FF7A2E",
+        peach: "#FFC9A3",
+        cream: "#F8F4EE",
+        "cream-deep": "#F0E8DE",
+        mist: "rgba(255,255,255,0.72)",
+        trust: "#0F3D38",
+        "trust-soft": "#E4F0ED",
+        caution: "#5E2E19",
+        "caution-soft": "#F8F0E8",
+        protective: "#6B1D1A",
+        "protective-soft": "#F6ECEA",
+        verified: "#0B6B5F",
       },
       fontFamily: {
-        display: ['"Crimson Pro"', "Georgia", "serif"],
-        headline: ['"PT Sans"', "sans-serif"],
-        title: ['"PT Sans"', "sans-serif"],
-        body: ['"PT Sans"', "sans-serif"],
-        label: ['"PT Sans"', "sans-serif"],
-        mono: ['"Source Code Pro"', "ui-monospace", "monospace"],
+        sans: ['"Plus Jakarta Sans"', "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ['"Plus Jakarta Sans"', "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ['"IBM Plex Mono"', "ui-monospace", "monospace"],
       },
-      fontSize: {
-        "display-lg": ["40px", { lineHeight: "46px", letterSpacing: "-0.5px", fontWeight: "600" }],
-        "display-lg-mobile": ["30px", { lineHeight: "36px", letterSpacing: "-0.25px", fontWeight: "600" }],
-        "headline-md": ["20px", { lineHeight: "28px", letterSpacing: "-0.1px", fontWeight: "700" }],
-        "title-md": ["16px", { lineHeight: "24px", letterSpacing: "0px", fontWeight: "700" }],
-        "body-lg": ["17px", { lineHeight: "27px", letterSpacing: "0px", fontWeight: "400" }],
-        "body-md": ["15px", { lineHeight: "23px", letterSpacing: "0px", fontWeight: "400" }],
-        "body-sm": ["13px", { lineHeight: "19px", letterSpacing: "0px", fontWeight: "400" }],
-        "label-lg": ["15px", { lineHeight: "20px", letterSpacing: "0.1px", fontWeight: "700" }],
-        "label-md": ["13px", { lineHeight: "18px", letterSpacing: "0.2px", fontWeight: "700" }],
-        "label-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.25px", fontWeight: "700" }],
-        "mono-sm": ["12px", { lineHeight: "16px", letterSpacing: "0px", fontWeight: "500" }],
+      boxShadow: {
+        glow: "0 18px 60px rgba(255, 91, 20, 0.28)",
+        lift: "0 10px 40px rgba(20, 10, 5, 0.18)",
+        soft: "0 8px 30px rgba(20, 10, 5, 0.08)",
       },
-      transitionDuration: {
-        "state-change": "100ms",
-        "surface-enter": "180ms",
-        "surface-exit": "120ms",
+      keyframes: {
+        rise: {
+          "0%": { opacity: "0", transform: "translateY(18px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        breathe: {
+          "0%, 100%": { transform: "scale(1)", opacity: "0.55" },
+          "50%": { transform: "scale(1.06)", opacity: "0.75" },
+        },
+        shimmer: {
+          "0%": { transform: "translateX(-100%)" },
+          "100%": { transform: "translateX(300%)" },
+        },
       },
-      transitionTimingFunction: {
-        "state-change": "ease-out",
-        "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
-        "surface-exit": "ease-in",
+      animation: {
+        rise: "rise 700ms cubic-bezier(0.2, 0, 0, 1) both",
+        "rise-delay": "rise 700ms cubic-bezier(0.2, 0, 0, 1) 120ms both",
+        "rise-delay-2": "rise 700ms cubic-bezier(0.2, 0, 0, 1) 220ms both",
+        "rise-delay-3": "rise 700ms cubic-bezier(0.2, 0, 0, 1) 320ms both",
+        breathe: "breathe 8s ease-in-out infinite",
+        shimmer: "shimmer 1.6s ease-in-out infinite",
       },
     },
   },
 };
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600&amp;family=PT+Sans:wght@400;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
+    :root {
+      color-scheme: light;
+    }
+    html, body {
+      min-height: 100%;
+    }
+    body {
+      background: #F8F4EE;
+      color: #1A0E08;
+    }
     .material-symbols-outlined {
       display: inline-block;
       width: 1em;
@@ -123,156 +92,251 @@ globalThis.tailwind.config = {
       vertical-align: middle;
       font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
     }
-    .paper-ground {
-      background-image: radial-gradient(rgba(19, 28, 38, 0.055) 1px, transparent 1px);
-      background-size: 20px 20px;
+    .hero-stage {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background:
+        linear-gradient(
+          180deg,
+          #140A05 0%,
+          #2A1309 18%,
+          #7A2306 48%,
+          #FF5B14 68%,
+          #FF7A2E 76%,
+          #FFC9A3 90%,
+          #F8F4EE 100%
+        );
     }
-    @keyframes fadeEnter {
-      from { opacity: 0; }
-      to { opacity: 1; }
+    .hero-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(20, 10, 5, 0) 12%,
+          rgba(20, 10, 5, 0.55) 42%,
+          rgba(26, 14, 8, 0.35) 68%,
+          rgba(26, 14, 8, 0) 92%
+        );
+    }
+    .hero-sun {
+      position: absolute;
+      left: 50%;
+      bottom: -8%;
+      z-index: 0;
+      width: min(920px, 140vw);
+      height: min(560px, 70vh);
+      transform: translateX(-50%);
+      pointer-events: none;
+      background:
+        radial-gradient(
+          closest-side,
+          rgba(255, 150, 82, 0.7) 0%,
+          rgba(255, 122, 46, 0.45) 28%,
+          rgba(255, 122, 46, 0.16) 55%,
+          rgba(255, 122, 46, 0) 76%
+        );
+      filter: blur(2px);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+    .glass-dark {
+      background: rgba(20, 10, 5, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .glass-soft {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .ask-shell:focus-within {
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.08), 0 18px 50px rgba(20, 10, 5, 0.22);
+    }
+    .example-chip {
+      transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease, color 160ms ease;
+    }
+    .example-chip:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.4);
+      transform: translateY(-1px);
     }
     .answer-enter {
-      animation: fadeEnter 180ms cubic-bezier(0.2, 0, 0, 1);
+      animation: rise 420ms cubic-bezier(0.2, 0, 0, 1) both;
     }
-    @keyframes indeterminateSlide {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(300%); }
-    }
-    .progress-bar-indeterminate {
-      animation: indeterminateSlide 1.6s ease-in-out infinite;
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .answer-enter { animation: none; }
-      .progress-bar-indeterminate {
-        animation: none;
-        transform: translateX(0);
-        width: 100%;
+      .animate-rise,
+      .animate-rise-delay,
+      .animate-rise-delay-2,
+      .animate-rise-delay-3,
+      .animate-breathe,
+      .answer-enter,
+      .animate-shimmer {
+        animation: none !important;
+      }
+      .example-chip:hover:not(:disabled) {
+        transform: none;
       }
     }
   </style>
 </head>
-<body class="bg-light-background text-light-on-background font-body antialiased paper-ground">
-  <div class="min-h-screen flex flex-col justify-between">
-    <main class="w-full max-w-[780px] mx-auto px-4 sm:px-6 py-8 sm:py-10 flex flex-col gap-6">
+<body class="font-sans antialiased text-ink-soft bg-cream">
+  <div class="min-h-screen flex flex-col">
 
-      <!-- 1. HEADER / BRAND -->
-      <header class="flex flex-col gap-2">
-        <div class="flex items-center gap-2.5 text-light-primary">
-          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">account_balance</span>
-          <span class="font-label text-label-sm uppercase tracking-wider text-light-primary">Investor Education &amp; Scheme Facts</span>
+    <!-- HERO -->
+    <header class="hero-stage">
+      <div class="hero-veil" aria-hidden="true"></div>
+      <div class="hero-sun animate-breathe" aria-hidden="true"></div>
+
+      <div class="hero-content w-full max-w-[920px] mx-auto px-4 sm:px-6 pt-5 pb-16 sm:pb-24">
+        <nav class="flex items-center justify-between gap-4 mb-14 sm:mb-20 animate-rise" aria-label="Primary">
+          <div class="inline-flex items-center gap-2.5 text-white">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-white/10 border border-white/15 shadow-lift">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance</span>
+            </span>
+            <span class="font-semibold tracking-tight text-[15px] sm:text-base">Fund Facts</span>
+          </div>
+          <div class="inline-flex items-center gap-2">
+            <span class="hidden sm:inline-flex items-center gap-1.5 rounded-full glass-dark px-3.5 py-1.5 text-[12px] font-medium text-white/85">
+              <span class="h-1.5 w-1.5 rounded-full bg-peach"></span>
+              14 Direct Growth schemes
+            </span>
+            <span class="inline-flex items-center rounded-full bg-white text-ink px-3.5 py-1.5 text-[12px] font-semibold tracking-tight shadow-soft">
+              Facts only
+            </span>
+          </div>
+        </nav>
+
+        <div class="flex flex-col items-center text-center max-w-[720px] mx-auto">
+          <a href="#ask-form" class="inline-flex items-center gap-2 rounded-full glass-dark px-3.5 py-1.5 text-[12.5px] font-medium text-white/90 mb-6 animate-rise hover:bg-white/10 transition-colors">
+            Groww scheme pages only
+            <span aria-hidden="true">→</span>
+          </a>
+
+          <h1 class="text-[2.35rem] leading-[1.08] sm:text-[3.35rem] sm:leading-[1.05] font-extrabold tracking-[-0.04em] text-white text-balance animate-rise-delay">
+            Mutual fund facts,<br class="hidden sm:block"> cited and quiet.
+          </h1>
+
+          <p class="mt-5 max-w-[34rem] text-[15px] sm:text-[17px] leading-relaxed text-white/78 text-pretty animate-rise-delay-2">
+            Ask one factual question about a covered Direct Growth scheme. Answers come only from indexed Groww pages — no advice, no comparisons, no return math.
+          </p>
+
+          <form id="ask-form" class="w-full mt-9 sm:mt-10 animate-rise-delay-3" novalidate>
+            <div class="ask-shell glass-dark rounded-[22px] p-2 sm:p-2.5 flex flex-col sm:flex-row gap-2 shadow-glow transition-[box-shadow,border-color] duration-200">
+              <label class="sr-only" for="question-input">Ask a question</label>
+              <input
+                id="question-input"
+                name="question"
+                type="text"
+                autocomplete="off"
+                spellcheck="true"
+                placeholder="Ask a factual question about one scheme…"
+                aria-describedby="question-helper"
+                class="flex-1 min-h-[52px] rounded-[16px] bg-transparent px-4 sm:px-5 text-[15px] sm:text-base text-white placeholder:text-white/45 border-0 focus:ring-0 focus:outline-none disabled:opacity-60"
+              >
+              <button
+                id="ask-submit-btn"
+                type="submit"
+                class="inline-flex items-center justify-center min-h-[52px] px-6 rounded-[16px] bg-white text-ink font-semibold text-[15px] shrink-0 transition-transform duration-150 hover:bg-cream active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-55 disabled:cursor-not-allowed disabled:active:translate-y-0"
+              >
+                <span id="ask-submit-label">Get facts</span>
+                <span class="ml-2 text-ink/50" aria-hidden="true">→</span>
+              </button>
+            </div>
+            <p id="question-helper" class="mt-3 text-[13px] text-white/65">
+              Name one scheme. One fact. Official sources only.
+            </p>
+          </form>
+
+          <section aria-label="Example questions" class="w-full mt-7 animate-rise-delay-3">
+            <div id="example-chips" class="flex flex-wrap items-center justify-center gap-2">
+              <button type="button" data-example class="example-chip inline-flex items-center text-left max-w-full min-h-[40px] px-3.5 py-2 rounded-full glass-soft text-white/90 text-[12.5px] sm:text-[13px] font-medium disabled:opacity-50 disabled:cursor-not-allowed">
+                What is the expense ratio of HDFC Mid Cap Fund Direct Growth?
+              </button>
+              <button type="button" data-example class="example-chip inline-flex items-center text-left max-w-full min-h-[40px] px-3.5 py-2 rounded-full glass-soft text-white/90 text-[12.5px] sm:text-[13px] font-medium disabled:opacity-50 disabled:cursor-not-allowed">
+                What is the exit load of ICICI Prudential Aggressive Hybrid Fund Direct Growth?
+              </button>
+              <button type="button" data-example class="example-chip inline-flex items-center text-left max-w-full min-h-[40px] px-3.5 py-2 rounded-full glass-soft text-white/90 text-[12.5px] sm:text-[13px] font-medium disabled:opacity-50 disabled:cursor-not-allowed">
+                What is the minimum SIP amount for Kotak Contra Fund Direct Growth?
+              </button>
+            </div>
+          </section>
         </div>
-        <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-light-on-surface text-balance">
-          Mutual Fund Facts Assistant
-        </h1>
-        <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
-          Answers factual questions about 14 Direct Growth schemes from their Groww pages only — covering HDFC Mutual Fund, ICICI Prudential Mutual Fund, and Kotak Mahindra Mutual Fund.
-        </p>
-      </header>
+      </div>
+    </header>
 
-      <!-- 2. ALWAYS-VISIBLE DISCLAIMER -->
-      <div role="region" aria-label="Compliance disclaimer" class="flex items-center gap-3 px-4 py-3 rounded border border-trust-border bg-trust-bg text-on-trust">
-        <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">verified_user</span>
+    <!-- WORKSPACE -->
+    <main class="relative z-10 w-full max-w-[860px] mx-auto px-4 sm:px-6 -mt-6 sm:-mt-10 pb-14 flex flex-col gap-6">
+
+      <div role="region" aria-label="Compliance disclaimer" class="flex items-start sm:items-center gap-3 rounded-2xl border border-black/5 bg-white/90 px-4 py-3.5 shadow-soft backdrop-blur-sm">
+        <span class="material-symbols-outlined text-[20px] text-trust shrink-0 mt-0.5 sm:mt-0" aria-hidden="true">verified_user</span>
         <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-          <strong class="font-label text-label-lg text-on-trust">Facts-only. No investment advice.</strong>
-          <span class="font-body text-body-sm text-on-trust">No recommendations, comparisons, or return calculations.</span>
+          <strong class="text-[14px] font-semibold text-trust">Facts-only. No investment advice.</strong>
+          <span class="text-[13px] text-ink/60">No recommendations, comparisons, or return calculations.</span>
         </div>
       </div>
 
-      <!-- 3. SCOPE ROSTER -->
-      <section aria-label="Covered mutual fund schemes" class="rounded-md border border-light-outline-variant bg-light-surface-container-low px-5 py-4 flex flex-col gap-3">
-        <div class="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 class="font-label text-label-md text-light-on-surface">Covered scope: 14 Direct Growth schemes</h2>
-          <span class="font-body text-body-sm text-light-on-surface-variant">Informational roster only</span>
+      <section aria-label="Covered mutual fund schemes" class="rounded-[24px] border border-black/5 bg-white px-5 sm:px-6 py-5 shadow-soft">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+          <h2 class="text-[14px] font-semibold tracking-tight text-ink">Covered scope</h2>
+          <span class="text-[12px] font-medium text-ink/45">14 Direct Growth schemes · informational roster</span>
         </div>
-        <dl class="grid grid-cols-1 gap-2.5">
-          <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-            <dt class="font-label text-label-sm text-light-on-surface min-w-[132px]">HDFC Mutual Fund</dt>
-            <dd class="font-body text-body-sm text-light-on-surface-variant">
-              Mid Cap · Small Cap · Large Cap · Silver ETF FoF · Multi Cap <span class="text-light-outline">(all Direct Growth)</span>
+        <dl class="grid grid-cols-1 gap-3">
+          <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
+            <dt class="text-[13px] font-semibold text-ink min-w-[140px]">HDFC Mutual Fund</dt>
+            <dd class="text-[13px] leading-relaxed text-ink/60">
+              Mid Cap · Small Cap · Large Cap · Silver ETF FoF · Multi Cap
             </dd>
           </div>
-          <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1 border-t border-light-outline-variant pt-2">
-            <dt class="font-label text-label-sm text-light-on-surface min-w-[132px]">ICICI Prudential</dt>
-            <dd class="font-body text-body-sm text-light-on-surface-variant">
-              Equity Income · Liquid · Aggressive Hybrid · Retirement Pure Equity <span class="text-light-outline">(all Direct Growth)</span>
+          <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 border-t border-black/5 pt-3">
+            <dt class="text-[13px] font-semibold text-ink min-w-[140px]">ICICI Prudential</dt>
+            <dd class="text-[13px] leading-relaxed text-ink/60">
+              Equity Income · Liquid · Aggressive Hybrid · Retirement Pure Equity
             </dd>
           </div>
-          <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1 border-t border-light-outline-variant pt-2">
-            <dt class="font-label text-label-sm text-light-on-surface min-w-[132px]">Kotak Mahindra</dt>
-            <dd class="font-body text-body-sm text-light-on-surface-variant">
-              Contra · Corporate Bond · Floater / Floating Interest · Multi Cap · Pioneer <span class="text-light-outline">(all Direct Growth)</span>
+          <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 border-t border-black/5 pt-3">
+            <dt class="text-[13px] font-semibold text-ink min-w-[140px]">Kotak Mahindra</dt>
+            <dd class="text-[13px] leading-relaxed text-ink/60">
+              Contra · Corporate Bond · Floater / Floating Interest · Multi Cap · Pioneer
             </dd>
           </div>
         </dl>
       </section>
 
-      <!-- 4. EXAMPLE QUESTIONS -->
-      <section aria-label="Example questions" class="flex flex-col gap-2.5">
-        <h2 class="font-label text-label-md text-light-on-surface-variant">Example factual questions</h2>
-        <div id="example-chips" class="flex flex-wrap items-center gap-2">
-          <button type="button" data-example class="example-chip inline-flex items-center text-left min-h-[40px] px-3.5 py-2 rounded-full border border-light-outline-variant bg-light-surface-bright text-light-on-surface-variant font-body text-body-sm transition-colors duration-state-change ease-state-change hover:border-light-primary hover:text-light-primary hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-light-outline-variant disabled:hover:text-light-on-surface-variant">
-            What is the expense ratio of HDFC Mid Cap Fund Direct Growth?
-          </button>
-          <button type="button" data-example class="example-chip inline-flex items-center text-left min-h-[40px] px-3.5 py-2 rounded-full border border-light-outline-variant bg-light-surface-bright text-light-on-surface-variant font-body text-body-sm transition-colors duration-state-change ease-state-change hover:border-light-primary hover:text-light-primary hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-light-outline-variant disabled:hover:text-light-on-surface-variant">
-            What is the exit load of ICICI Prudential Aggressive Hybrid Fund Direct Growth?
-          </button>
-          <button type="button" data-example class="example-chip inline-flex items-center text-left min-h-[40px] px-3.5 py-2 rounded-full border border-light-outline-variant bg-light-surface-bright text-light-on-surface-variant font-body text-body-sm transition-colors duration-state-change ease-state-change hover:border-light-primary hover:text-light-primary hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-light-outline-variant disabled:hover:text-light-on-surface-variant">
-            What is the minimum SIP amount for Kotak Contra Fund Direct Growth?
-          </button>
-        </div>
-      </section>
-
-      <!-- 5. ASK CONTROLS -->
-      <form id="ask-form" class="flex flex-col gap-2" novalidate>
-        <div class="flex flex-col sm:flex-row sm:items-end gap-3">
-          <label class="flex-1 flex flex-col gap-1.5">
-            <span class="font-label text-label-md text-light-on-surface">Ask a question</span>
-            <input
-              id="question-input"
-              name="question"
-              type="text"
-              autocomplete="off"
-              spellcheck="true"
-              placeholder="Ask a factual question about one scheme…"
-              aria-describedby="question-helper"
-              class="w-full min-h-[48px] px-4 py-3 rounded border border-light-outline-variant bg-light-surface-bright text-light-on-surface placeholder:text-light-outline font-body text-body-md transition-colors duration-state-change ease-state-change focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none disabled:bg-light-surface-container-low disabled:text-light-on-surface-variant disabled:cursor-not-allowed"
-            >
-          </label>
-          <button
-            id="ask-submit-btn"
-            type="submit"
-            class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg shrink-0 transition-colors duration-state-change ease-state-change hover:bg-light-primary-container active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-light-primary disabled:active:translate-y-0"
-          >
-            <span id="ask-submit-label">Get facts</span>
-          </button>
-        </div>
-        <span id="question-helper" class="font-body text-body-sm text-light-on-surface-variant">
-          Name one scheme. One fact. Official sources only.
-        </span>
-      </form>
-
-      <!-- 6. ANSWER PANEL -->
       <section id="answer-region" aria-live="polite" aria-busy="false" aria-label="Answer region">
-        <div class="rounded-md border border-dashed border-light-outline-variant bg-light-surface-container-low px-6 py-8 flex items-center gap-4">
-          <span class="material-symbols-outlined text-[24px] text-light-outline shrink-0" aria-hidden="true">menu_book</span>
-          <div class="flex flex-col gap-1">
-            <h3 class="font-title text-title-md text-light-on-surface">No question asked yet</h3>
-            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
-              Select an example question above or ask about a specific scheme’s expense ratio, exit load, minimum SIP, or benchmark from the indexed Groww scheme pages.
+        <div class="rounded-[24px] border border-dashed border-black/10 bg-cream-deep/70 px-6 py-10 flex items-start sm:items-center gap-4">
+          <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white border border-black/5 text-ink/45 shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu_book</span>
+          </span>
+          <div class="flex flex-col gap-1.5">
+            <h3 class="text-[15px] font-semibold tracking-tight text-ink">No question asked yet</h3>
+            <p class="text-[14px] leading-relaxed text-ink/55 text-pretty max-w-prose">
+              Pick an example above or ask about a scheme’s expense ratio, exit load, minimum SIP, riskometer, or benchmark from the indexed Groww pages.
             </p>
           </div>
         </div>
       </section>
-
     </main>
 
-    <footer class="w-full border-t border-light-outline-variant bg-light-surface-container-low">
-      <div class="w-full max-w-[780px] mx-auto px-4 sm:px-6 py-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-        <p class="font-body text-body-sm text-light-on-surface-variant">
+    <footer class="mt-auto border-t border-black/5 bg-cream">
+      <div class="w-full max-w-[860px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <p class="text-[13px] text-ink/50">
           Questions are not stored. No accounts. Official sources only.
         </p>
-        <p class="font-label text-label-sm text-light-on-surface-variant">
-          Facts-only. No investment advice. · Sources limited to the 14 Groww scheme pages.
+        <p class="text-[12px] font-medium text-ink/40">
+          Facts-only · Sources limited to the 14 Groww scheme pages
         </p>
       </div>
     </footer>
@@ -295,47 +359,52 @@ globalThis.tailwind.config = {
     factual: {
       title: "Verified from Groww scheme pages",
       icon: "description",
-      shell: "rounded-md border border-light-outline-variant bg-light-surface-bright overflow-hidden",
-      header: "px-6 pt-5 pb-3 border-b border-light-outline-variant flex items-center justify-between gap-3",
-      iconClass: "text-light-primary",
-      titleClass: "text-light-primary",
-      footerBorder: "border-light-outline-variant",
+      shell: "rounded-[24px] border border-black/5 bg-white overflow-hidden shadow-soft",
+      header: "px-6 pt-5 pb-3 border-b border-black/5 flex items-center justify-between gap-3",
+      iconClass: "text-verified",
+      titleClass: "text-verified",
+      footerBorder: "border-black/5",
+      footerBg: "bg-cream",
     },
     refusal: {
       title: "Outside factual scope",
       icon: "policy",
-      shell: "rounded-md border border-caution-border bg-caution-bg overflow-hidden",
-      header: "px-6 pt-5 pb-3 border-b border-caution-border flex items-center gap-2",
-      iconClass: "text-on-caution",
-      titleClass: "text-on-caution",
-      footerBorder: "border-caution-border",
+      shell: "rounded-[24px] border border-[#DEC8B8] bg-caution-soft overflow-hidden shadow-soft",
+      header: "px-6 pt-5 pb-3 border-b border-[#DEC8B8] flex items-center gap-2",
+      iconClass: "text-caution",
+      titleClass: "text-caution",
+      footerBorder: "border-[#DEC8B8]",
+      footerBg: "bg-[#F3E8DE]",
     },
     performance: {
       title: "Performance not calculated here",
       icon: "show_chart",
-      shell: "rounded-md border border-caution-border bg-caution-bg overflow-hidden",
-      header: "px-6 pt-5 pb-3 border-b border-caution-border flex items-center gap-2",
-      iconClass: "text-on-caution",
-      titleClass: "text-on-caution",
-      footerBorder: "border-caution-border",
+      shell: "rounded-[24px] border border-[#DEC8B8] bg-caution-soft overflow-hidden shadow-soft",
+      header: "px-6 pt-5 pb-3 border-b border-[#DEC8B8] flex items-center gap-2",
+      iconClass: "text-caution",
+      titleClass: "text-caution",
+      footerBorder: "border-[#DEC8B8]",
+      footerBg: "bg-[#F3E8DE]",
     },
     abstain: {
       title: "Not stated in indexed documents",
       icon: "info",
-      shell: "rounded-md border border-light-outline-variant bg-light-surface-bright overflow-hidden",
-      header: "px-6 pt-5 pb-3 border-b border-light-outline-variant flex items-center gap-2",
-      iconClass: "text-light-secondary",
-      titleClass: "text-light-secondary",
-      footerBorder: "border-light-outline-variant",
+      shell: "rounded-[24px] border border-black/5 bg-white overflow-hidden shadow-soft",
+      header: "px-6 pt-5 pb-3 border-b border-black/5 flex items-center gap-2",
+      iconClass: "text-ink/45",
+      titleClass: "text-ink/55",
+      footerBorder: "border-black/5",
+      footerBg: "bg-cream",
     },
     pii: {
       title: "Personal information not accepted",
       icon: "shield_lock",
-      shell: "rounded-md border border-protective-border bg-protective-bg overflow-hidden",
-      header: "px-6 pt-5 pb-3 border-b border-protective-border flex items-center gap-2",
-      iconClass: "text-on-protective",
-      titleClass: "text-on-protective",
-      footerBorder: "border-protective-border",
+      shell: "rounded-[24px] border border-[#D8B6AF] bg-protective-soft overflow-hidden shadow-soft",
+      header: "px-6 pt-5 pb-3 border-b border-[#D8B6AF] flex items-center gap-2",
+      iconClass: "text-protective",
+      titleClass: "text-protective",
+      footerBorder: "border-[#D8B6AF]",
+      footerBg: "bg-[#F0E2DF]",
     },
   };
 
@@ -389,15 +458,17 @@ globalThis.tailwind.config = {
 
   function renderLoading() {
     region.innerHTML =
-      '<div class="rounded-md border border-light-outline-variant bg-light-surface-bright overflow-hidden answer-enter">' +
-      '  <div class="w-full h-1 bg-light-surface-container overflow-hidden" role="progressbar" aria-label="Looking up official documents">' +
-      '    <div class="w-1/3 h-full bg-light-primary progress-bar-indeterminate"></div>' +
+      '<div class="rounded-[24px] border border-black/5 bg-white overflow-hidden shadow-soft answer-enter">' +
+      '  <div class="w-full h-1 bg-cream overflow-hidden" role="progressbar" aria-label="Looking up official documents">' +
+      '    <div class="w-1/3 h-full bg-ember animate-shimmer"></div>' +
       "  </div>" +
-      '  <div class="px-6 py-7 flex items-center gap-3.5">' +
-      '    <span class="material-symbols-outlined text-[22px] text-light-primary shrink-0" aria-hidden="true">manage_search</span>' +
+      '  <div class="px-6 py-8 flex items-center gap-3.5">' +
+      '    <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-cream text-ember shrink-0">' +
+      '      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">manage_search</span>' +
+      "    </span>" +
       '    <div class="flex flex-col gap-0.5">' +
-      '      <p class="font-title text-title-md text-light-on-surface">Looking up official documents…</p>' +
-      '      <p class="font-body text-body-sm text-light-on-surface-variant">Checking AMC scheme information documents and monthly factsheets.</p>' +
+      '      <p class="text-[15px] font-semibold tracking-tight text-ink">Looking up official documents…</p>' +
+      '      <p class="text-[13px] text-ink/50">Checking indexed Groww scheme pages for a cited answer.</p>' +
       "    </div>" +
       "  </div>" +
       "</div>";
@@ -405,13 +476,13 @@ globalThis.tailwind.config = {
 
   function renderError(message) {
     region.innerHTML =
-      '<article class="answer-enter rounded-md border border-protective-border bg-protective-bg overflow-hidden">' +
-      '  <header class="px-6 pt-5 pb-3 border-b border-protective-border flex items-center gap-2">' +
-      '    <span class="material-symbols-outlined text-[18px] text-on-protective" aria-hidden="true">error</span>' +
-      '    <h3 class="font-label text-label-md text-on-protective">Could not reach the assistant</h3>' +
+      '<article class="answer-enter rounded-[24px] border border-[#D8B6AF] bg-protective-soft overflow-hidden shadow-soft">' +
+      '  <header class="px-6 pt-5 pb-3 border-b border-[#D8B6AF] flex items-center gap-2">' +
+      '    <span class="material-symbols-outlined text-[18px] text-protective" aria-hidden="true">error</span>' +
+      '    <h3 class="text-[13px] font-semibold text-protective">Could not reach the assistant</h3>' +
       "  </header>" +
       '  <div class="px-6 py-5">' +
-      '    <p class="font-body text-body-lg text-light-on-surface text-pretty">' +
+      '    <p class="text-[16px] leading-relaxed text-ink text-pretty">' +
       escapeHtml(message) +
       "</p>" +
       "  </div>" +
@@ -444,7 +515,7 @@ globalThis.tailwind.config = {
     var prose = sentences
       .map(function (sentence) {
         return (
-          '<p class="font-body text-body-lg text-light-on-surface text-pretty">' +
+          '<p class="text-[16px] sm:text-[17px] leading-relaxed text-ink text-pretty">' +
           escapeHtml(sentence) +
           "</p>"
         );
@@ -453,17 +524,17 @@ globalThis.tailwind.config = {
 
     if (!prose) {
       prose =
-        '<p class="font-body text-body-lg text-light-on-surface text-pretty">No answer text was returned.</p>';
+        '<p class="text-[16px] sm:text-[17px] leading-relaxed text-ink text-pretty">No answer text was returned.</p>';
     }
 
     var sourceBlock = "";
     if (citation) {
       sourceBlock =
         '<div class="pt-1 flex flex-wrap items-baseline gap-2 min-w-0">' +
-        '<span class="font-label text-label-md text-light-on-surface-variant">Source:</span>' +
+        '<span class="text-[13px] font-semibold text-ink/45">Source</span>' +
         '<a href="' +
         escapeHtml(citation) +
-        '" target="_blank" rel="noopener noreferrer" aria-label="Open official source (opens in new tab)" class="inline-flex items-center gap-1.5 min-w-0 break-all font-body text-body-md text-light-primary underline underline-offset-4 hover:text-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">' +
+        '" target="_blank" rel="noopener noreferrer" aria-label="Open official source (opens in new tab)" class="inline-flex items-center gap-1.5 min-w-0 break-all text-[14px] font-medium text-verified underline underline-offset-4 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-verified">' +
         "<span>" +
         escapeHtml(citation) +
         "</span>" +
@@ -475,17 +546,19 @@ globalThis.tailwind.config = {
     var footer = "";
     if (lastUpdated) {
       footer =
-        '<footer class="px-6 py-3 bg-light-surface-container-low border-t ' +
+        '<footer class="px-6 py-3 ' +
+        meta.footerBg +
+        " border-t " +
         meta.footerBorder +
         '">' +
-        '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Last updated from sources: ' +
+        '<span class="font-mono text-[12px] text-ink/45 tabular-nums">Last updated from sources: ' +
         formatDate(lastUpdated) +
         "</span>" +
         "</footer>";
     }
 
     var amcBadge = amcLabel
-      ? '<span class="font-label text-label-sm text-light-on-surface-variant">' +
+      ? '<span class="inline-flex items-center rounded-full bg-cream px-2.5 py-1 text-[11px] font-semibold tracking-tight text-ink/55">' +
         escapeHtml(amcLabel) +
         "</span>"
       : "";
@@ -503,7 +576,7 @@ globalThis.tailwind.config = {
       '" aria-hidden="true">' +
       meta.icon +
       "</span>" +
-      '<h3 class="font-label text-label-md ' +
+      '<h3 class="text-[13px] font-semibold ' +
       meta.titleClass +
       '">' +
       escapeHtml(title) +
@@ -517,6 +590,10 @@ globalThis.tailwind.config = {
       "</div>" +
       footer +
       "</article>";
+
+    try {
+      region.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } catch (ignore) {}
   }
 
   // Build injects API host in the next line; unreplaced token → same-origin /api/ask.

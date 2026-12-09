@@ -29,8 +29,9 @@ CASES = [
         "What is the expense ratio of HDFC Mid Cap Fund Direct Growth?",
         "hdfc-mid-cap-direct-growth",
         "expense_ratio",
-        "0.73%",
-        "Expense ratio (TER) | Direct | 0.73%",
+        # Needle must survive daily TER updates (e.g. 0.73% → 0.59%).
+        "Expense ratio | Direct |",
+        "HDFC Mid Cap Fund — Expense ratio | Direct |",
         True,
     ),
     (
@@ -53,8 +54,8 @@ CASES = [
         "What is the expense ratio of ICICI Prudential Aggressive Hybrid Fund Direct Growth?",
         "icici-aggressive-hybrid-direct-growth",
         "expense_ratio",
-        "0.77%",
-        "Expense ratio | Direct | 0.77%",
+        "Expense ratio | Direct |",
+        "ICICI Prudential Aggressive Hybrid Fund — Expense ratio | Direct |",
         True,
     ),
     (
@@ -333,7 +334,7 @@ def reembed_smoke() -> None:
     print("3) RE-EMBED SMOKE (same text ≈ identical vector)")
     settings = get_settings()
     collection = get_collection(settings=settings)
-    sample_text = "HDFC Mid Cap Fund — Expense ratio (TER) | Direct | 0.73%"
+    sample_text = "HDFC Mid Cap Fund — Expense ratio | Direct | 0.59%"
     fresh = embed_documents([sample_text], settings=settings)[0]
     print(f"text      : {sample_text}")
     print(f"fresh emb : {_preview(fresh)}")

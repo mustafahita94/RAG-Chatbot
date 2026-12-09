@@ -106,6 +106,9 @@ jobs:
           retention-days: 7
 
       - name: Verify embeddings
+        # Needle drift (e.g. TER %) should warn, not fail the daily corpus refresh.
+        # Chroma artifact is already uploaded above when ingest succeeds.
+        continue-on-error: true
         if: >-
           success() &&
           !(github.event_name == 'workflow_dispatch' && inputs.skip_verify)

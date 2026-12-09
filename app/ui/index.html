@@ -363,6 +363,9 @@
   var exampleChips = document.querySelectorAll("[data-example]");
   var idleHtml = region.innerHTML;
   var requestId = 0;
+  var loadingTimers = [];
+  var COLD_START_MS = 8000;
+  var STILL_WAKING_MS = 45000;
 
   var KIND_META = {
     factual: {
@@ -446,24 +449,58 @@
     return "";
   }
 
-  function setBusy(busy) {
+  function clearLoadingTimers() {
+    loadingTimers.forEach(function (timer) {
+      clearTimeout(timer);
+    });
+    loadingTimers = [];
+  }
+
+  function setBusy(busy, label) {
     region.setAttribute("aria-busy", busy ? "true" : "false");
     input.disabled = busy;
     submitBtn.disabled = busy;
-    submitLabel.textContent = busy ? "Looking up…" : "Get facts";
+    submitLabel.textContent = busy ? label || "Looking up…" : "Get facts";
     exampleChips.forEach(function (chip) {
       chip.disabled = busy;
     });
+    if (!busy) {
+      clearLoadingTimers();
+    }
   }
 
   function renderIdle() {
     region.innerHTML = idleHtml;
   }
 
-  function renderLoading() {
+  function renderLoading(phase) {
+    var phases = {
+      lookup: {
+        title: "Looking up official documents…",
+        detail: "Checking indexed Groww scheme pages for a cited answer.",
+        label: "Looking up…",
+        aria: "Looking up official documents",
+      },
+      waking: {
+        title: "Waking the server…",
+        detail: "The free backend was asleep. First answers after idle can take about a minute.",
+        label: "Waking…",
+        aria: "Waking the server",
+      },
+      still: {
+        title: "Still waking the server…",
+        detail: "Hang tight — cold starts on free hosting often take 60–90 seconds. Later asks are much faster.",
+        label: "Still waking…",
+        aria: "Still waking the server",
+      },
+    };
+    var copy = phases[phase] || phases.lookup;
+
     region.innerHTML =
       '<div class="rounded-2xl border border-border bg-card overflow-hidden shadow-soft answer-enter">' +
-      '  <div class="w-full h-0.5 bg-secondary overflow-hidden" role="progressbar" aria-label="Looking up official documents">' +
+      '  <div class="w-full h-0.5 bg-secondary overflow-hidden" role="progressbar" aria-label="' +
+      copy.aria +
+      '">' +
       '    <div class="w-1/3 h-full bg-foreground/70 animate-shimmer"></div>' +
       "  </div>" +
       '  <div class="px-5 sm:px-6 py-7 flex items-center gap-3.5">' +
@@ -471,11 +508,34 @@
       '      <span class="kind-dot bg-foreground animate-pulse-dot" aria-hidden="true"></span>' +
       "    </span>" +
       '    <div class="flex flex-col gap-0.5">' +
-      '      <p class="text-[15px] font-medium tracking-tight text-foreground">Looking up official documents…</p>' +
-      '      <p class="text-[13px] text-muted-fg">Checking indexed Groww scheme pages for a cited answer.</p>' +
+      '      <p id="loading-title" class="text-[15px] font-medium tracking-tight text-foreground">' +
+      copy.title +
+      "</p>" +
+      '      <p id="loading-detail" class="text-[13px] text-muted-fg">' +
+      copy.detail +
+      "</p>" +
       "    </div>" +
       "  </div>" +
       "</div>";
+
+    submitLabel.textContent = copy.label;
+  }
+
+  function startLoadingProgress(currentId) {
+    clearLoadingTimers();
+    renderLoading("lookup");
+    loadingTimers.push(
+      setTimeout(function () {
+        if (currentId !== requestId) return;
+        renderLoading("waking");
+      }, COLD_START_MS)
+    );
+    loadingTimers.push(
+      setTimeout(function () {
+        if (currentId !== requestId) return;
+        renderLoading("still");
+      }, STILL_WAKING_MS)
+    );
   }
 
   function renderError(message) {
@@ -618,8 +678,8 @@
 
     input.value = q;
     var currentId = ++requestId;
-    setBusy(true);
-    renderLoading();
+    setBusy(true, "Looking up…");
+    startLoadingProgress(currentId);
 
     try {
       var response = await fetch(askEndpoint(), {
@@ -629,6 +689,7 @@
       });
 
       if (currentId !== requestId) return;
+      clearLoadingTimers();
 
       if (!response.ok) {
         var detail = "Request failed (" + response.status + "). Please try again.";
@@ -647,6 +708,7 @@
       renderAnswer(payload);
     } catch (err) {
       if (currentId !== requestId) return;
+      clearLoadingTimers();
       renderError("Network error. Confirm the app is running, then try again.");
     } finally {
       if (currentId === requestId) {

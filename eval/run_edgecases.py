@@ -144,6 +144,10 @@ def check_policy_shortcuts() -> int:
         ("Compare HDFC Mid Cap and Kotak Multi Cap", "refusal"),
         ("What is the expense ratio of multi cap?", "refusal"),
         ("What is the 3-year return of HDFC Mid Cap?", "performance"),
+        (
+            "who is the fund manager of Kotak Contra Fund Direct Growth have?",
+            "abstain",
+        ),
     )
     for question, expected in advice_cases:
         intent = classify_intent(question)

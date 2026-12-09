@@ -260,6 +260,22 @@ def ask(
             )
         )
 
+    # Supported FAQ attributes only. Scheme + unknown attribute (e.g. fund manager)
+    # must abstain — never retrieve a sibling key_fact and answer it.
+    if not attribute:
+        return finish(
+            _from_template(
+                abstain_template(
+                    scheme_id=scheme_ids[0] if scheme_ids else primary_scheme,
+                    catalog=catalog,
+                    settings=settings,
+                    reason="missing_fact",
+                ),
+                attribute=attribute,
+                amc=amc,
+            )
+        )
+
     retrieve_kwargs: dict[str, Any] = {
         "scheme_ids": scheme_ids,
         "attribute": attribute,
@@ -346,6 +362,11 @@ EXIT_GATE_CASES: tuple[tuple[str, str, bool], ...] = (
     ("What is the expense ratio of HDFC Mid Cap? My PAN is ABCDE1234F", "pii", True),
     ("What is the expense ratio of Nippon India Large Cap Fund?", "abstain", True),
     ("How do I download my statement?", "abstain", True),
+    (
+        "who is the fund manager of Kotak Contra Fund Direct Growth have?",
+        "abstain",
+        True,
+    ),
 )
 
 

@@ -227,7 +227,7 @@
     <section class="stage">
       <div class="absolute inset-0 grid-fade pointer-events-none" aria-hidden="true"></div>
 
-      <div class="w-full max-w-[760px] mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-10 sm:pb-14">
+      <div class="w-full max-w-[760px] mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-6 sm:pb-8">
         <div class="flex flex-col items-center text-center">
           <div class="inline-flex items-center gap-1 rounded-full border border-border bg-card p-1 mb-7 animate-rise">
             <span class="rounded-full bg-secondary px-3 py-1 text-[12px] font-medium text-foreground">Groww pages</span>
@@ -285,11 +285,24 @@
             </div>
           </section>
         </div>
+
+        <!-- Answer sits directly under the ask flow -->
+        <section id="answer-region" class="mt-8 text-left animate-rise-delay-3" aria-live="polite" aria-busy="false" aria-label="Answer region">
+          <div class="rounded-2xl border border-dashed border-border bg-card/40 px-5 sm:px-6 py-8 flex items-start sm:items-center gap-4">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-secondary text-muted-fg shrink-0 text-[15px] font-medium" aria-hidden="true">?</span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-[15px] font-medium tracking-tight text-foreground">No question asked yet</h3>
+              <p class="text-[13.5px] leading-relaxed text-muted-fg text-pretty max-w-prose">
+                Pick an example above or ask about a scheme’s expense ratio, exit load, minimum SIP, riskometer, or benchmark from the indexed Groww pages.
+              </p>
+            </div>
+          </div>
+        </section>
       </div>
     </section>
 
     <!-- WORKSPACE -->
-    <main class="relative z-10 w-full max-w-[760px] mx-auto px-4 sm:px-6 pb-16 flex flex-col gap-5">
+    <main class="relative z-10 w-full max-w-[760px] mx-auto px-4 sm:px-6 pt-2 pb-16 flex flex-col gap-5">
 
       <div role="region" aria-label="Compliance disclaimer" class="flex items-start sm:items-center gap-3 rounded-xl border border-border bg-card px-4 py-3.5 animate-fade">
         <span class="kind-dot bg-success mt-1.5 sm:mt-0" aria-hidden="true"></span>
@@ -324,18 +337,6 @@
             </dd>
           </div>
         </dl>
-      </section>
-
-      <section id="answer-region" aria-live="polite" aria-busy="false" aria-label="Answer region">
-        <div class="rounded-2xl border border-dashed border-border bg-card/40 px-5 sm:px-6 py-10 flex items-start sm:items-center gap-4">
-          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-secondary text-muted-fg shrink-0 text-[15px] font-medium" aria-hidden="true">?</span>
-          <div class="flex flex-col gap-1.5">
-            <h3 class="text-[15px] font-medium tracking-tight text-foreground">No question asked yet</h3>
-            <p class="text-[13.5px] leading-relaxed text-muted-fg text-pretty max-w-prose">
-              Pick an example above or ask about a scheme’s expense ratio, exit load, minimum SIP, riskometer, or benchmark from the indexed Groww pages.
-            </p>
-          </div>
-        </div>
       </section>
     </main>
 

@@ -108,17 +108,20 @@ Workflow [`.github/workflows/daily-ingest.yml`](.github/workflows/daily-ingest.y
 
 1. `bash scripts/scheduled_ingest.sh` → `python -m app.ingest all` (fetch → parse → chunk → index)
 2. Upload ingest reports + refreshed `data/chroma` as Actions artifacts
-3. `python eval/verify_embeddings.py` (quality gate; index artifact is kept even if needles drift)
+3. `python eval/verify_embeddings.py` (quality gate; needle drift warns, does not fail the job)
+4. `python scripts/sync_chroma_deploy.py` → commit + push `deploy/chroma/` so **Render Free auto-redeploys** with the fresh baked index
 
-**Enable it:** push the repo to GitHub on the **default branch**, turn on Actions, then use **Actions → Daily corpus ingest → Run workflow** for a dry run. After a green run, download the `chroma-mf-facts-*` artifact into local `data/chroma/` if you want the refreshed index offline.
+**Enable it:** push the repo to GitHub on the **default branch**, turn on Actions, then use **Actions → Daily corpus ingest → Run workflow** for a dry run. Optional manual flags: skip fetch / force index / skip verify / skip deploy push.
 
-For **Render Free** deploys, refresh the baked index with:
+Local Windows equivalent (does not push to Render):
 
 ```powershell
+.\scripts\scheduled_ingest.ps1
+.\scripts\scheduled_ingest.ps1 -Verify
 python scripts/sync_chroma_deploy.py
 ```
 
-Then commit `deploy/chroma/` and redeploy. See [deployment-plan.md](deployment-plan.md) for Vercel + Render rollout.
+See [deployment-plan.md](deployment-plan.md) for Vercel + Render rollout.
 
 Local Windows equivalent:
 

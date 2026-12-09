@@ -1,5 +1,7 @@
 # Daily offline corpus refresh for the Facts-Only Mutual Fund FAQ Assistant.
 # Runs fetch → parse → chunk → index, then embedding verification.
+# On success, syncs deploy/chroma and pushes to the default branch so Render Free
+# rebuilds with the fresh baked index (no manual sync required).
 #
 # Schedule: 10:30 AM IST (Asia/Kolkata). Also runnable manually from Actions.
 #
@@ -27,9 +29,13 @@ on:
         description: "Skip embedding verification after ingest"
         type: boolean
         default: false
+      skip_deploy_push:
+        description: "Skip syncing/pushing deploy/chroma (no Render redeploy)"
+        type: boolean
+        default: false
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: daily-corpus-ingest
@@ -37,7 +43,7 @@ concurrency:
 
 jobs:
   ingest:
-    name: Fetch, index, verify
+    name: Fetch, index, verify, deploy
     runs-on: ubuntu-latest
     timeout-minutes: 90
 
@@ -57,6 +63,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Needed so the bot can push deploy/chroma to the default branch.
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -113,3 +122,25 @@ jobs:
           success() &&
           !(github.event_name == 'workflow_dispatch' && inputs.skip_verify)
         run: python eval/verify_embeddings.py
+
+      - name: Sync deploy/chroma and push for Render
+        if: >-
+          success() &&
+          !(github.event_name == 'workflow_dispatch' && inputs.skip_deploy_push)
+        run: |
+          set -euo pipefail
+          python scripts/sync_chroma_deploy.py
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add deploy/chroma
+          if git diff --staged --quiet; then
+            echo "No deploy/chroma changes — Render already current."
+            exit 0
+          fi
+
+          DATE_UTC="$(date -u +%Y-%m-%d)"
+          git commit -m "chore: refresh deploy/chroma from daily ingest (${DATE_UTC})"
+          git push origin "HEAD:${{ github.event.repository.default_branch }}"
+          echo "Pushed deploy/chroma — Render should auto-redeploy."

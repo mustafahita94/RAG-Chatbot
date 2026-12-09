@@ -202,109 +202,38 @@
   </style>
 </head>
 <body class="font-sans antialiased bg-background text-foreground">
-  <div class="min-h-screen flex flex-col">
+  <div class="min-h-screen flex flex-col stage">
+    <div class="absolute inset-0 grid-fade pointer-events-none" aria-hidden="true"></div>
 
-    <!-- NAV -->
-    <header class="sticky top-0 z-40 border-b border-border/80 bg-background/80 backdrop-blur-xl">
-      <div class="w-full max-w-[960px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
-        <div class="inline-flex items-center gap-2.5">
-          <span class="logo-mark" aria-hidden="true"></span>
-          <span class="text-[15px] font-medium tracking-tight">Fund Facts</span>
-        </div>
-        <div class="inline-flex items-center gap-2">
-          <span class="hidden sm:inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-[12px] text-muted-fg">
-            <span class="kind-dot bg-success animate-pulse-dot" aria-hidden="true"></span>
-            14 Direct Growth schemes
-          </span>
-          <span class="inline-flex items-center rounded-full border border-border bg-secondary px-3 py-1 text-[12px] font-medium text-foreground">
-            Facts only
-          </span>
-        </div>
-      </div>
-    </header>
+    <main class="relative z-10 w-full max-w-[780px] mx-auto px-4 sm:px-6 py-8 sm:py-10 flex flex-col gap-6">
 
-    <!-- HERO -->
-    <section class="stage">
-      <div class="absolute inset-0 grid-fade pointer-events-none" aria-hidden="true"></div>
-
-      <div class="w-full max-w-[760px] mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-6 sm:pb-8">
-        <div class="flex flex-col items-center text-center">
-          <div class="inline-flex items-center gap-1 rounded-full border border-border bg-card p-1 mb-7 animate-rise">
-            <span class="rounded-full bg-secondary px-3 py-1 text-[12px] font-medium text-foreground">Groww pages</span>
-            <span class="px-3 py-1 text-[12px] text-muted-fg">No advice</span>
+      <!-- 1. HEADER / BRAND -->
+      <header class="flex flex-col gap-3 animate-rise">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="inline-flex items-center gap-2.5">
+            <span class="logo-mark" aria-hidden="true"></span>
+            <span class="text-[12px] font-medium uppercase tracking-[0.14em] text-muted-fg">Investor education &amp; scheme facts</span>
           </div>
-
-          <h1 class="text-[2.4rem] sm:text-[3.35rem] leading-[1.08] font-medium tracking-[-0.03em] text-balance animate-rise-delay">
-            Mutual fund facts,<br class="hidden sm:block"> cited in one ask.
-          </h1>
-
-          <p class="mt-4 max-w-[32rem] text-[15px] sm:text-[16px] leading-relaxed text-muted-fg text-pretty animate-rise-delay-2">
-            Ask one factual question about a covered Direct Growth scheme. Answers come only from indexed Groww pages — no advice, comparisons, or return math.
-          </p>
-
-          <form id="ask-form" class="w-full mt-9 sm:mt-10 animate-rise-delay-3" novalidate>
-            <div class="ask-shell glass rounded-2xl p-1.5 sm:p-2 flex flex-col sm:flex-row gap-1.5 shadow-lift">
-              <label class="sr-only" for="question-input">Ask a question</label>
-              <div class="flex flex-1 items-center gap-2 min-h-[48px] px-3 sm:px-4">
-                <span class="hidden sm:inline font-mono text-[13px] text-muted-fg select-none" aria-hidden="true">$</span>
-                <input
-                  id="question-input"
-                  name="question"
-                  type="text"
-                  autocomplete="off"
-                  spellcheck="true"
-                  placeholder="Ask a factual question about one scheme…"
-                  aria-describedby="question-helper"
-                  class="flex-1 min-h-[44px] bg-transparent text-[15px] text-foreground placeholder:text-muted-fg/70 border-0 focus:ring-0 focus:outline-none disabled:opacity-55"
-                >
-              </div>
-              <button
-                id="ask-submit-btn"
-                type="submit"
-                class="btn-primary inline-flex items-center justify-center min-h-[48px] px-5 rounded-xl bg-primary text-primary-fg font-medium text-[14px] shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                <span id="ask-submit-label">Get facts</span>
-              </button>
-            </div>
-            <p id="question-helper" class="mt-3 text-[13px] text-muted-fg">
-              Name one scheme. One fact. Official sources only.
-            </p>
-          </form>
-
-          <section aria-label="Example questions" class="w-full mt-6 animate-rise-delay-3">
-            <div id="example-chips" class="flex flex-wrap items-center justify-center gap-2">
-              <button type="button" data-example class="chip inline-flex items-center text-left max-w-full min-h-[36px] px-3.5 py-1.5 rounded-full border border-border bg-card/60 text-muted-fg text-[12.5px] sm:text-[13px] font-medium disabled:opacity-45 disabled:cursor-not-allowed">
-                What is the expense ratio of HDFC Mid Cap Fund Direct Growth?
-              </button>
-              <button type="button" data-example class="chip inline-flex items-center text-left max-w-full min-h-[36px] px-3.5 py-1.5 rounded-full border border-border bg-card/60 text-muted-fg text-[12.5px] sm:text-[13px] font-medium disabled:opacity-45 disabled:cursor-not-allowed">
-                What is the exit load of ICICI Prudential Aggressive Hybrid Fund Direct Growth?
-              </button>
-              <button type="button" data-example class="chip inline-flex items-center text-left max-w-full min-h-[36px] px-3.5 py-1.5 rounded-full border border-border bg-card/60 text-muted-fg text-[12.5px] sm:text-[13px] font-medium disabled:opacity-45 disabled:cursor-not-allowed">
-                What is the minimum SIP amount for Kotak Contra Fund Direct Growth?
-              </button>
-            </div>
-          </section>
-        </div>
-
-        <!-- Answer sits directly under the ask flow -->
-        <section id="answer-region" class="mt-8 text-left animate-rise-delay-3" aria-live="polite" aria-busy="false" aria-label="Answer region">
-          <div class="rounded-2xl border border-dashed border-border bg-card/40 px-5 sm:px-6 py-8 flex items-start sm:items-center gap-4">
-            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-secondary text-muted-fg shrink-0 text-[15px] font-medium" aria-hidden="true">?</span>
-            <div class="flex flex-col gap-1.5">
-              <h3 class="text-[15px] font-medium tracking-tight text-foreground">No question asked yet</h3>
-              <p class="text-[13.5px] leading-relaxed text-muted-fg text-pretty max-w-prose">
-                Pick an example above or ask about a scheme’s expense ratio, exit load, minimum SIP, riskometer, or benchmark from the indexed Groww pages.
-              </p>
-            </div>
+          <div class="inline-flex items-center gap-2">
+            <span class="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-[12px] text-muted-fg">
+              <span class="kind-dot bg-success animate-pulse-dot" aria-hidden="true"></span>
+              Groww pages only
+            </span>
+            <span class="inline-flex items-center rounded-full border border-border bg-secondary px-3 py-1 text-[12px] font-medium text-foreground">
+              Facts only
+            </span>
           </div>
-        </section>
-      </div>
-    </section>
+        </div>
+        <h1 class="text-[2rem] sm:text-[2.6rem] leading-[1.12] font-medium tracking-[-0.03em] text-balance">
+          Mutual Fund Facts Assistant
+        </h1>
+        <p class="max-w-prose text-[15px] sm:text-[16px] leading-relaxed text-muted-fg text-pretty">
+          Answers factual questions about 14 Direct Growth schemes from indexed Groww pages only — covering HDFC Mutual Fund, ICICI Prudential, and Kotak Mahindra.
+        </p>
+      </header>
 
-    <!-- WORKSPACE -->
-    <main class="relative z-10 w-full max-w-[760px] mx-auto px-4 sm:px-6 pt-2 pb-16 flex flex-col gap-5">
-
-      <div role="region" aria-label="Compliance disclaimer" class="flex items-start sm:items-center gap-3 rounded-xl border border-border bg-card px-4 py-3.5 animate-fade">
+      <!-- 2. DISCLAIMER -->
+      <div role="region" aria-label="Compliance disclaimer" class="flex items-start sm:items-center gap-3 rounded-xl border border-border bg-card px-4 py-3.5 animate-rise-delay">
         <span class="kind-dot bg-success mt-1.5 sm:mt-0" aria-hidden="true"></span>
         <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
           <strong class="text-[13.5px] font-medium text-foreground">Facts-only. No investment advice.</strong>
@@ -312,10 +241,11 @@
         </div>
       </div>
 
-      <section aria-label="Covered mutual fund schemes" class="rounded-2xl border border-border bg-card overflow-hidden">
+      <!-- 3. COVERED SCOPE -->
+      <section aria-label="Covered mutual fund schemes" class="rounded-2xl border border-border bg-card overflow-hidden animate-rise-delay">
         <div class="px-5 sm:px-6 py-4 border-b border-border flex flex-wrap items-baseline justify-between gap-2">
-          <h2 class="text-[13px] font-medium tracking-tight text-foreground">Covered scope</h2>
-          <span class="text-[12px] text-muted-fg">14 Direct Growth · informational roster</span>
+          <h2 class="text-[13px] font-medium tracking-tight text-foreground">Covered scope: 14 Direct Growth schemes</h2>
+          <span class="text-[12px] text-muted-fg">Informational roster only</span>
         </div>
         <dl class="divide-y divide-border">
           <div class="px-5 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6">
@@ -338,10 +268,68 @@
           </div>
         </dl>
       </section>
+
+      <!-- 4. EXAMPLE QUESTIONS -->
+      <section aria-label="Example questions" class="flex flex-col gap-2.5 animate-rise-delay-2">
+        <h2 class="text-[13px] font-medium text-muted-fg">Example factual questions</h2>
+        <div id="example-chips" class="flex flex-wrap items-center gap-2">
+          <button type="button" data-example class="chip inline-flex items-center text-left max-w-full min-h-[40px] px-3.5 py-2 rounded-full border border-border bg-card text-muted-fg text-[12.5px] sm:text-[13px] font-medium disabled:opacity-45 disabled:cursor-not-allowed">
+            What is the expense ratio of HDFC Mid Cap Fund Direct Growth?
+          </button>
+          <button type="button" data-example class="chip inline-flex items-center text-left max-w-full min-h-[40px] px-3.5 py-2 rounded-full border border-border bg-card text-muted-fg text-[12.5px] sm:text-[13px] font-medium disabled:opacity-45 disabled:cursor-not-allowed">
+            What is the exit load of ICICI Prudential Aggressive Hybrid Fund Direct Growth?
+          </button>
+          <button type="button" data-example class="chip inline-flex items-center text-left max-w-full min-h-[40px] px-3.5 py-2 rounded-full border border-border bg-card text-muted-fg text-[12.5px] sm:text-[13px] font-medium disabled:opacity-45 disabled:cursor-not-allowed">
+            What is the minimum SIP amount for Kotak Contra Fund Direct Growth?
+          </button>
+        </div>
+      </section>
+
+      <!-- 5. ASK CONTROLS -->
+      <form id="ask-form" class="flex flex-col gap-2 animate-rise-delay-3" novalidate>
+        <label for="question-input" class="text-[13px] font-medium text-foreground">Ask a question</label>
+        <div class="ask-shell glass rounded-xl p-1.5 sm:p-2 flex flex-col sm:flex-row gap-1.5">
+          <div class="flex flex-1 items-center gap-2 min-h-[48px] px-3 sm:px-4">
+            <input
+              id="question-input"
+              name="question"
+              type="text"
+              autocomplete="off"
+              spellcheck="true"
+              placeholder="Ask a factual question about one scheme…"
+              aria-describedby="question-helper"
+              class="flex-1 min-h-[44px] bg-transparent text-[15px] text-foreground placeholder:text-muted-fg/70 border-0 focus:ring-0 focus:outline-none disabled:opacity-55"
+            >
+          </div>
+          <button
+            id="ask-submit-btn"
+            type="submit"
+            class="btn-primary inline-flex items-center justify-center min-h-[48px] px-5 rounded-lg bg-primary text-primary-fg font-medium text-[14px] shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            <span id="ask-submit-label">Get facts</span>
+          </button>
+        </div>
+        <p id="question-helper" class="text-[13px] text-muted-fg">
+          Name one scheme. One fact. Official sources only.
+        </p>
+      </form>
+
+      <!-- 6. ANSWER PANEL -->
+      <section id="answer-region" aria-live="polite" aria-busy="false" aria-label="Answer region" class="animate-rise-delay-3">
+        <div class="rounded-2xl border border-dashed border-border bg-card/40 px-5 sm:px-6 py-8 flex items-start sm:items-center gap-4">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-secondary text-muted-fg shrink-0 text-[15px] font-medium" aria-hidden="true">?</span>
+          <div class="flex flex-col gap-1.5">
+            <h3 class="text-[15px] font-medium tracking-tight text-foreground">No question asked yet</h3>
+            <p class="text-[13.5px] leading-relaxed text-muted-fg text-pretty max-w-prose">
+              Select an example question above or ask about a scheme’s expense ratio, exit load, minimum SIP, riskometer, or benchmark from the indexed Groww pages.
+            </p>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <footer class="mt-auto border-t border-border">
-      <div class="w-full max-w-[760px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+    <footer class="relative z-10 mt-auto border-t border-border">
+      <div class="w-full max-w-[780px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <p class="text-[13px] text-muted-fg">
           Questions are not stored. No accounts. Official sources only.
         </p>

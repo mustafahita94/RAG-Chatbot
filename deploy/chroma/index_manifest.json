@@ -6,9 +6,9 @@
     "groww-refusal-citation": {
       "doc_id": "groww-refusal-citation",
       "chunk_count": 10,
-      "fingerprint": "f24a3bb12d85831ba832820f60855be6150e2c9f6c26ac57932a889c62174960",
+      "fingerprint": "05fb062fbfa0d870ae7d7ab51319010725876c53806f0a68026806edeecb8e38",
       "embed_model": "BAAI/bge-small-en-v1.5",
-      "indexed_at": "2026-12-19T10:31:36+00:00",
+      "indexed_at": "2026-12-20T10:39:05+00:00",
       "source_urls": [
         "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth"
       ],
@@ -20,9 +20,9 @@
     "hdfc-large-cap-groww": {
       "doc_id": "hdfc-large-cap-groww",
       "chunk_count": 10,
-      "fingerprint": "6b049cc2e7d2542d71415ea9b44c26e2c0fc9c17a0a0192f4222162b65a889e4",
+      "fingerprint": "b399665ee910cd18dad020d8ce7b878f6a83783162f0f08fe3ca7bb98f6ea1ab",
       "embed_model": "BAAI/bge-small-en-v1.5",
-      "indexed_at": "2026-12-19T10:31:37+00:00",
+      "indexed_at": "2026-12-20T10:39:06+00:00",
       "source_urls": [
         "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth"
       ],
@@ -36,9 +36,9 @@
     "hdfc-mid-cap-groww": {
       "doc_id": "hdfc-mid-cap-groww",
       "chunk_count": 10,
-      "fingerprint": "ac174b935005762e9f8adfcbf91f1bb023c69a5366ec5795c1731674e8555fbb",
+      "fingerprint": "92121acba77f568b3e618814325dbe99ddf6835dbaadcae3c2c19cf4468f14c1",
       "embed_model": "BAAI/bge-small-en-v1.5",
-      "indexed_at": "2026-12-19T10:31:38+00:00",
+      "indexed_at": "2026-12-20T10:39:07+00:00",
       "source_urls": [
         "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth"
       ],
@@ -52,9 +52,9 @@
     "hdfc-multi-cap-groww": {
       "doc_id": "hdfc-multi-cap-groww",
       "chunk_count": 10,
-      "fingerprint": "56c917852ae83be988909c0f3fa9be656b4f2f8795242183e7c0707069f197a3",
+      "fingerprint": "c479d5ffba28ce0f460ad02f1bb143c43038aa4fc5b38bba68e0161ad2e0f87a",
       "embed_model": "BAAI/bge-small-en-v1.5",
-      "indexed_at": "2026-12-19T10:31:39+00:00",
+      "indexed_at": "2026-12-20T10:39:08+00:00",
       "source_urls": [
         "https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth"
       ],
@@ -68,9 +68,9 @@
     "hdfc-silver-etf-fof-groww": {
       "doc_id": "hdfc-silver-etf-fof-groww",
       "chunk_count": 10,
-      "fingerprint": "b37ffe8d6f88f3a03860fd87c057e2bdd112fe4769db362f3e91efcc177d2519",
+      "fingerprint": "6a0f4c883c5991fb95e7125097fda920d9ef9899802a67a14d9a416e07dbb4d2",
       "embed_model": "BAAI/bge-small-en-v1.5",
-      "indexed_at": "2026-12-19T10:31:40+00:00",
+      "indexed_at": "2026-12-20T10:39:08+00:00",
       "source_urls": [
         "https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth"
       ],
@@ -84,9 +84,9 @@
     "hdfc-small-cap-groww": {
       "doc_id": "hdfc-small-cap-groww",
       "chunk_count": 10,
-      "fingerprint": "471d88bbbc546f781bbe5c5fec2e1ca4f83a014e721fa6680ddf3d0bbf4461e8",
+      "fingerprint": "4bf71827019849cf8c4e4fc7cf80f0807ec277a682cbb2e704952afeec5b77ef",
       "embed_model": "BAAI/bge-small-en-v1.5",
-      "indexed_at": "2026-12-19T10:31:41+00:00",
+      "indexed_at": "2026-12-20T10:39:09+00:00",
       "source_urls": [
         "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth"
       ],
@@ -100,9 +100,9 @@
     "icici-aggressive-hybrid-groww": {
       "doc_id": "icici-aggressive-hybrid-groww",
       "chunk_count": 10,
-      "fingerprint": "c1d4d8034f5865cd799dde489ce9d2e5cd5caa859feedca26f5e3bd33b9400be",
+      "fingerprint": "0a80c22c1c429b8ce6a3e29ae3fb120a1ce8ce5c7ce8b676471211306566cdf5",
       "embed_model": "BAAI/bge-small-en-v1.5",
-      "indexed_at": "2026-12-19T10:31:42+00:00",
+      "indexed_at": "2026-12-20T10:39:11+00:00",
       "source_urls": [
         "https://groww.in/mutual-funds/icici-prudential-aggressive-hybrid-fund-direct-growth"
       ],
@@ -116,9 +116,9 @@
     "icici-equity-income-groww": {
       "doc_id": "icici-equity-income-groww",
       "chunk_count": 10,
-      "fingerprint": "c328365ea8abc31736b8e1b961c6a57d6bee9f49fadba0ec2aca519c0c477761",
+      "fingerprint": "4264931d4843db6244b41b4b4f16eabf13833c7049781845a6ebce5381e64c49",
       "embed_model": "BAAI/bge-small-en-v1.5",
-      "indexed_at": "2026-12-19T10:31:43+00:00",
+      "indexed_at": "2026-12-20T10:39:13+00:00",
       "source_urls": [
         "https://groww.in/mutual-funds/icici-prudential-equity-i-come-fund-direct-growth"
       ],
@@ -132,9 +132,9 @@
     "icici-liquid-groww": {
       "doc_id": "icici-liquid-groww",
       "chunk_count": 10,
-      "fingerprint": "f12644ff130d32747b090c6694b262bc42cbdef5550e849b7d1cb256a102e2e4",
+      "fingerprint": "42b5a476ce68cd664d0fb7dbe43b8b0638200a9b780d701c5f20d25f2e2aba90",
       "embed_model": "BAAI/bge-small-en-v1.5",
-      "indexed_at": "2026-12-19T10:31:44+00:00",
+      "indexed_at": "2026-12-20T10:39:14+00:00",
       "source_urls": [
         "https://groww.in/mutual-funds/icici-prudential-liquid-fund-direct-plan-growth"
       ],
@@ -148,9 +148,9 @@
     "icici-retirement-pure-equity-groww": {
       "doc_id": "icici-retirement-pure-equity-groww",
       "chunk_count": 10,
-      "fingerprint": "507be20c6f2c25b99e4ddcb17da7f61f1c09056afcb164c964bfba0cdc5bc8fb",
+      "fingerprint": "87cb4961b2917ba370768044fdce0edd513589c9223f6e4ddd8985f10c7fb680",
       "embed_model": "BAAI/bge-small-en-v1.5",
-      "indexed_at": "2026-12-19T10:31:45+00:00",
+      "indexed_at": "2026-12-20T10:39:15+00:00",
       "source_urls": [
         "https://groww.in/mutual-funds/icici-prudential-retirement-fund-pure-equity-plan-direct-growth"
       ],
@@ -164,9 +164,9 @@
     "kotak-contra-groww": {
       "doc_id": "kotak-contra-groww",
       "chunk_count": 10,
-      "fingerprint": "2163e0046267d7d4a9ec262bdec2caeeabcdf7d4bb7960d07b2e16bb82034023",
+      "fingerprint": "5ff8038c8d29d2266923d3fe5d092fbccbe2c65aa93c062c123311734758bc4b",
       "embed_model": "BAAI/bge-small-en-v1.5",
-      "indexed_at": "2026-12-19T10:31:45+00:00",
+      "indexed_at": "2026-12-20T10:39:15+00:00",
       "source_urls": [
         "https://groww.in/mutual-funds/kotak-contra-fund-direct-growth"
       ],
@@ -180,9 +180,9 @@
     "kotak-corporate-bond-groww": {
       "doc_id": "kotak-corporate-bond-groww",
       "chunk_count": 10,
-      "fingerprint": "2586a43575730756b779eefad3c76aca6b9c14fdc9b939b9847c376b5e22dfb9",
+      "fingerprint": "d1c290069607eec34ff78ad70b5b3206a01c104711e71e32a99b4098f2cc6041",
       "embed_model": "BAAI/bge-small-en-v1.5",
-      "indexed_at": "2026-12-19T10:31:47+00:00",
+      "indexed_at": "2026-12-20T10:39:16+00:00",
       "source_urls": [
         "https://groww.in/mutual-funds/kotak-corporate-bond-fund-direct-growth"
       ],
@@ -196,9 +196,9 @@
     "kotak-floater-groww": {
       "doc_id": "kotak-floater-groww",
       "chunk_count": 10,
-      "fingerprint": "a6def52de7113603304cc8f3163392daef16732548e2dc167aba62972907d22b",
+      "fingerprint": "6e8c2a1f33218a43a53a936aac744be1004e4fc00ceb9d80268c399c7ae8b890",
       "embed_model": "BAAI/bge-small-en-v1.5",
-      "indexed_at": "2026-12-19T10:31:47+00:00",
+      "indexed_at": "2026-12-20T10:39:17+00:00",
       "source_urls": [
         "https://groww.in/mutual-funds/kotak-floater-short-term-direct-growth"
       ],
@@ -212,9 +212,9 @@
     "kotak-multi-cap-groww": {
       "doc_id": "kotak-multi-cap-groww",
       "chunk_count": 10,
-      "fingerprint": "9378d7a9ea987e81041125a12b4baa690c5a67ee84db2e73ed7c2a2226cc99d2",
+      "fingerprint": "33aa4ce263b4c68ba8219c03517629c0442081b862a5801e62926719eec32fd9",
       "embed_model": "BAAI/bge-small-en-v1.5",
-      "indexed_at": "2026-12-19T10:31:48+00:00",
+      "indexed_at": "2026-12-20T10:39:18+00:00",
       "source_urls": [
         "https://groww.in/mutual-funds/kotak-multi-cap-fund-direct-growth"
       ],
@@ -228,9 +228,9 @@
     "kotak-pioneer-groww": {
       "doc_id": "kotak-pioneer-groww",
       "chunk_count": 9,
-      "fingerprint": "f4e0990ad72e7d15a6ff3be8baadde35eaece7d686d70df185a35f406763860a",
+      "fingerprint": "89cd6468a3422bfa4e5469c2009ff1573f8869667ffc6ea16439ede890b3a60c",
       "embed_model": "BAAI/bge-small-en-v1.5",
-      "indexed_at": "2026-12-19T10:31:49+00:00",
+      "indexed_at": "2026-12-20T10:39:19+00:00",
       "source_urls": [
         "https://groww.in/mutual-funds/kotak-pioneer-fund-direct-growth"
       ],
@@ -242,7 +242,7 @@
       ]
     }
   },
-  "updated_at": "2026-12-19T10:31:34+00:00",
+  "updated_at": "2026-12-20T10:39:04+00:00",
   "notes": {
     "default_embed_model": "BAAI/bge-small-en-v1.5",
     "bge_large_out_of_scope": true,

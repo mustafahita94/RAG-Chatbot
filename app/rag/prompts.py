@@ -2,8 +2,7 @@
 
 Groq openai/gpt-oss-120b budget to respect:
   30 RPM / 1K RPD / 8K TPM / 200K TPD
-Keep system + user + completion tiny. Prefer passage-trim in generate.py
-so most FAQ asks never spend quota.
+Keep system + user + completion tiny.
 """
 
 from __future__ import annotations
@@ -17,7 +16,12 @@ MODEL_ABSTAIN_SENTENCE = (
 
 # Short system prompt — every token counts against 8K TPM / 200K TPD.
 SYSTEM_PROMPT = (
-    "Use ONLY the passages. Reply in 1-3 short sentences. "
+    "You answer mutual fund questions using ONLY the retrieved passages; never use outside knowledge. "
+    "Reply in 1-3 short sentences. "
+    "If the passages are about a different scheme than the one asked, treat the fact as unsupported. "
+    "Answer as a full sentence naming the scheme and plan, e.g. "
+    "'For <Scheme> (Direct plan), the expense ratio is 0.59%.' Never output pipes ('|') or table rows. "
+    "Copy numbers, dates and currency exactly as written in the passage (keep 'Rs.' as 'Rs.'). "
     "Prefer atomic lines 'Attribute | Direct | value'. "
     "Use Direct figures for Direct Growth; ignore Regular unless asked. "
     "Ignore return/CAGR/performance numbers even if present in a passage. "

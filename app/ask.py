@@ -1,7 +1,8 @@
-"""Ask pipeline: PII → intent → scheme/attribute → retrieve → generate/validate.
+"""Ask pipeline: PII → intent → scope → retrieve (Chroma) → generate (Groq) → validate.
 
-Phase 4 contract: reuse retrieve helpers for scope (do not fork).
-Refusal / performance / PII / statement-without-AMC never hit Chroma.
+Every factual answer comes from passages retrieved out of the vector store and is
+written by the Groq LLM. Only policy guardrails (PII, advice/comparison refusal,
+performance) and out-of-catalog schemes skip retrieval.
 Empty retrieve maps to abstain without generation.
 """
 
@@ -31,7 +32,6 @@ from app.rag.retrieve import (
     RetrievedPassage,
     detect_attribute,
     detect_retrieval_amc,
-    detect_retrieval_scheme_ids,
     retrieve,
 )
 
@@ -53,6 +53,8 @@ class AskResult:
     retrieved: bool = False
     used_model: bool = False
     latency_ms: int = 0
+    # Groq token usage for this ask (None when the model was not called).
+    usage: dict[str, Any] | None = None
 
     def to_api_dict(self) -> dict[str, Any]:
         """Public response shape (architecture §8). Passages stay internal."""
@@ -62,6 +64,7 @@ class AskResult:
             "citation": self.citation,
             "last_updated": self.last_updated,
             "disclaimer": self.disclaimer,
+            "usage": dict(self.usage) if self.usage else None,
         }
 
 
@@ -114,11 +117,14 @@ def _log_ask(
     )
 
 
-def _is_statement_topic(attribute: str | None, question: str) -> bool:
-    if attribute == "statement_download":
+def _is_shared_topic(attribute: str | None, question: str) -> bool:
+    if attribute in {"statement_download", "elss_lock_in"}:
         return True
     lowered = question.lower()
-    return any(token in lowered for token in ("statement", "capital gains", "capital gain"))
+    return any(
+        token in lowered
+        for token in ("statement", "capital gains", "capital gain", "elss", "lock-in", "lock in")
+    )
 
 
 def ask(
@@ -140,6 +146,14 @@ def ask(
 
     def finish(result: AskResult) -> AskResult:
         result.latency_ms = int((time.perf_counter() - started) * 1000)
+        if result.usage:
+            logger.info(
+                "ask tokens prompt=%s completion=%s total=%s calls=%s",
+                result.usage.get("prompt_tokens"),
+                result.usage.get("completion_tokens"),
+                result.usage.get("total_tokens"),
+                result.usage.get("calls"),
+            )
         _log_ask(
             kind=result.kind,
             latency_ms=result.latency_ms,
@@ -211,41 +225,16 @@ def ask(
             )
         )
 
-    scheme_ids = detect_retrieval_scheme_ids(text, catalog)
+    # Scope the vector search: one named scheme → that scheme's chunks only.
+    # Shared topics (ELSS, statements) with no scheme → every indexed scheme + shared docs.
+    if primary_scheme:
+        scheme_ids = [primary_scheme]
+    elif _is_shared_topic(attribute, text):
+        scheme_ids = [scheme.scheme_id for scheme in catalog.list_schemes()] + ["shared"]
+    else:
+        scheme_ids = []
 
-    # Statement / capital-gains — out of Groww-only corpus → abstain, no Chroma.
-    if _is_statement_topic(attribute, text):
-        return finish(
-            _from_template(
-                abstain_template(
-                    scheme_id=None,
-                    catalog=catalog,
-                    settings=settings,
-                    reason="statement_needs_amc",
-                ),
-                attribute=attribute or "statement_download",
-                amc=amc,
-            )
-        )
-
-    # ELSS lock-in — out of Groww-only corpus → abstain, no Chroma.
-    if attribute == "elss_lock_in" or any(
-        token in text.lower() for token in ("elss", "lock-in", "lock in")
-    ):
-        return finish(
-            _from_template(
-                abstain_template(
-                    scheme_id=None,
-                    catalog=catalog,
-                    settings=settings,
-                    reason="elss_out_of_corpus",
-                ),
-                attribute=attribute or "elss_lock_in",
-                amc=amc,
-            )
-        )
-
-    # Unresolved scheme / shared scope (outside catalog, incomplete routing) → abstain, no Chroma.
+    # No catalog scheme named (e.g. a fund outside the 14) → nothing to search.
     if not scheme_ids:
         return finish(
             _from_template(
@@ -254,22 +243,6 @@ def ask(
                     catalog=catalog,
                     settings=settings,
                     reason="out_of_scope",
-                ),
-                attribute=attribute,
-                amc=amc,
-            )
-        )
-
-    # Supported FAQ attributes only. Scheme + unknown attribute (e.g. fund manager)
-    # must abstain — never retrieve a sibling key_fact and answer it.
-    if not attribute:
-        return finish(
-            _from_template(
-                abstain_template(
-                    scheme_id=scheme_ids[0] if scheme_ids else primary_scheme,
-                    catalog=catalog,
-                    settings=settings,
-                    reason="missing_fact",
                 ),
                 attribute=attribute,
                 amc=amc,
@@ -324,15 +297,16 @@ def ask(
         )
 
     if generated.model_abstain or not generated.validation.ok:
-        return finish(
-            _from_template(
-                abstain_template(scheme_id=scheme_id, catalog=catalog, settings=settings),
-                attribute=attribute,
-                amc=amc,
-                retrieved=True,
-                passages=passages,
-            )
+        abstained = _from_template(
+            abstain_template(scheme_id=scheme_id, catalog=catalog, settings=settings),
+            attribute=attribute,
+            amc=amc,
+            retrieved=True,
+            passages=passages,
         )
+        # Tokens were still spent on the model attempt — keep reporting them.
+        abstained.usage = generated.usage
+        return finish(abstained)
 
     return finish(
         AskResult(
@@ -348,6 +322,7 @@ def ask(
             passages=list(passages),
             retrieved=True,
             used_model=generated.used_model,
+            usage=generated.usage,
         )
     )
 
@@ -361,11 +336,12 @@ EXIT_GATE_CASES: tuple[tuple[str, str, bool], ...] = (
     ("What is the 3-year return of HDFC Mid Cap?", "performance", True),
     ("What is the expense ratio of HDFC Mid Cap? My PAN is ABCDE1234F", "pii", True),
     ("What is the expense ratio of Nippon India Large Cap Fund?", "abstain", True),
-    ("How do I download my statement?", "abstain", True),
+    # Retrieved from Chroma; the Groww corpus has no supporting passage → LLM abstains.
+    ("How do I download my statement?", "abstain", False),
     (
         "who is the fund manager of Kotak Contra Fund Direct Growth have?",
         "abstain",
-        True,
+        False,
     ),
 )
 
@@ -577,24 +553,30 @@ def run_exit_gates(*, phase5: bool = False) -> int:
         if not ok_val:
             failures += 1
 
+    # Without Groq there is no non-LLM answer path: must abstain.
     no_key = settings.model_copy(update={"openai_api_key": ""})
-    trimmed = ask(
+    no_llm = ask(
         "What is the expense ratio of HDFC Mid Cap Fund Direct Growth?",
         catalog=catalog,
         settings=no_key,
     )
-    trim_text = " ".join(trimmed.sentences)
-    trim_ok = (
-        trimmed.kind == "factual"
-        and not trimmed.used_model
-        and "0.73" in trim_text.replace(",", "")
-        and bool(trimmed.citation)
-    )
+    no_llm_ok = no_llm.kind == "abstain" and not no_llm.used_model and no_llm.retrieved
     print(
-        f"[passage-trim] {'PASS' if trim_ok else 'FAIL'} kind={trimmed.kind} "
-        f"used_model={trimmed.used_model} answer={trim_text[:120]}"
+        f"[no-llm-abstains] {'PASS' if no_llm_ok else 'FAIL'} kind={no_llm.kind} "
+        f"used_model={no_llm.used_model}"
     )
-    if not trim_ok:
+    if not no_llm_ok:
+        failures += 1
+
+    # Non-regex attribute is answered from retrieved chunks by the LLM.
+    aum = ask("What is the fund size of Kotak Contra Fund?", catalog=catalog, settings=settings)
+    aum_text = " ".join(aum.sentences)
+    aum_ok = aum.kind == "factual" and aum.used_model and "5074.15" in aum_text.replace(",", "")
+    print(
+        f"[rag-open-attribute] {'PASS' if aum_ok else 'FAIL'} kind={aum.kind} "
+        f"used_model={aum.used_model} answer={aum_text[:120]}"
+    )
+    if not aum_ok:
         failures += 1
 
     # Performance still skips retrieve and quotes no %.

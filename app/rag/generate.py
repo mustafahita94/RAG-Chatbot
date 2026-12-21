@@ -1,9 +1,13 @@
-"""Grounded generation via Groq OpenAI-compatible API + passage-trim fallback.
+"""Grounded generation: retrieved Chroma passages → Groq LLM → validator.
 
-Token strategy for Groq openai/gpt-oss-120b (30 RPM / 1K RPD / 8K TPM / 200K TPD):
-  1) Prefer validated passage-trim — most FAQ key_facts never call the API.
-  2) Call the model only when trim cannot produce a valid short answer.
-  3) Cap passages, passage chars, and max_tokens tightly; one retry max.
+Every factual answer is written by the Groq chat model from passages retrieved
+out of the vector store. There is no rule-based / template answer path:
+  1) No Groq key → no answer (caller abstains).
+  2) Groq answer is validated against the retrieved passages; one retry max.
+  3) Still invalid / model abstain → caller abstains.
+
+Token budget for Groq openai/gpt-oss-120b (30 RPM / 1K RPD / 8K TPM / 200K TPD):
+cap passages, passage chars, and max_tokens tightly.
 """
 
 from __future__ import annotations
@@ -17,26 +21,18 @@ from openai import OpenAI
 from app.catalog import SchemeCatalog, get_catalog
 from app.config import Settings, get_settings
 from app.ingest.parse import parse_as_of_to_ymd
-from app.policy.validator import ValidationResult, citation_date, split_sentences, validate_factual_answer
-from app.rag.prompts import MODEL_ABSTAIN_SENTENCE, build_messages, estimate_prompt_tokens
+from app.policy.validator import (
+    ValidationResult,
+    citation_date,
+    is_model_abstain,
+    numbers_in,
+    split_sentences,
+    validate_factual_answer,
+)
+from app.rag.prompts import build_messages, estimate_prompt_tokens
 from app.rag.retrieve import RetrievedPassage, prefers_direct_plan
 
 logger = logging.getLogger(__name__)
-
-_KEY_FACT_LINE = re.compile(
-    r"^(?P<scheme>.+?)\s*[—-]\s*(?P<attr>.+?)\s*\|\s*(?P<plan>.+?)\s*\|\s*(?P<value>.+)\s*$"
-)
-
-_BUNDLE_ATTR_LABELS: dict[str, tuple[str, ...]] = {
-    "expense_ratio": ("expense ratio", "ter"),
-    "exit_load": ("exit load",),
-    "min_sip": ("minimum sip", "min sip", "application amount", "fresh subscription"),
-    "riskometer": ("riskometer",),
-    "benchmark": ("benchmark",),
-    "elss_lock_in": ("elss", "lock-in", "lock in"),
-    "statement_download": ("statement", "capital gain"),
-    "nav": ("nav", "net asset value"),
-}
 
 
 @dataclass
@@ -49,6 +45,8 @@ class GenerationResult:
     used_model: bool
     validation: ValidationResult
     model_abstain: bool = False
+    # Summed Groq token usage across every chat call made for this answer (None = no call).
+    usage: dict[str, int | str] | None = None
 
 
 def _is_direct_passage(passage: RetrievedPassage) -> bool:
@@ -61,6 +59,18 @@ def _is_regular_passage(passage: RetrievedPassage) -> bool:
     if (passage.plan or "").lower() == "regular":
         return True
     return bool(re.search(r"\|\s*regular\s*\|", passage.text or "", re.I))
+
+
+_BUNDLE_ATTR_LABELS: dict[str, tuple[str, ...]] = {
+    "expense_ratio": ("expense ratio", "ter"),
+    "exit_load": ("exit load",),
+    "min_sip": ("minimum sip", "min sip", "application amount", "fresh subscription"),
+    "riskometer": ("riskometer",),
+    "benchmark": ("benchmark",),
+    "elss_lock_in": ("elss", "lock-in", "lock in"),
+    "statement_download": ("statement", "capital gain"),
+    "nav": ("nav", "net asset value"),
+}
 
 
 def _bundle_covers(text: str, attribute: str | None) -> bool:
@@ -77,8 +87,8 @@ def select_citation_passage(
     question: str | None = None,
 ) -> RetrievedPassage | None:
     """
-    Prefer matching atomic key_fact (Direct when question is Direct Growth),
-    else covering bundle, else top passage.
+    Primary passage for the prompt: matching atomic key_fact (Direct when the
+    question is Direct Growth), else covering bundle, else top retrieved passage.
     """
     if not passages:
         return None
@@ -122,14 +132,14 @@ def select_citation_passage(
 
 def order_passages_for_prompt(
     passages: list[RetrievedPassage],
-    citation: RetrievedPassage,
+    primary: RetrievedPassage,
     *,
     max_passages: int,
 ) -> list[RetrievedPassage]:
-    """Citation first; keep retrieve rerank order for the rest. Cap for TPM."""
-    ordered = [citation]
+    """Primary first; keep retrieve rerank order for the rest. Cap for TPM."""
+    ordered = [primary]
     for passage in passages:
-        if passage.chunk_id == citation.chunk_id:
+        if passage.chunk_id == primary.chunk_id:
             continue
         ordered.append(passage)
         if len(ordered) >= max_passages:
@@ -137,89 +147,25 @@ def order_passages_for_prompt(
     return ordered[:max_passages]
 
 
-def _ensure_sentence(text: str) -> str:
-    text = (text or "").strip()
-    if not text:
-        return text
-    return text if text.endswith((".", "!", "?")) else f"{text}."
+def _passage_supports_numbers(passage: RetrievedPassage, answer: str) -> bool:
+    flat = (passage.text or "").replace(",", "").lower()
+    passage_numbers = set(numbers_in(passage.text or ""))
+    for number in numbers_in(answer):
+        if number in passage_numbers or number.rstrip("%") in flat or number in flat:
+            continue
+        return False
+    return True
 
 
-def _key_fact_to_sentence(text: str) -> str | None:
-    line = (text or "").strip().splitlines()[0].strip()
-    match = _KEY_FACT_LINE.match(line)
-    if not match:
-        return None
-    scheme = match.group("scheme").strip()
-    attr = match.group("attr").strip()
-    plan = match.group("plan").strip()
-    value = match.group("value").strip().rstrip(".")
-    attr_stem = attr.split("(")[0].strip().lower()
-    attr_label = "NAV" if attr_stem == "nav" else attr.lower()
-    # Keep numbers verbatim from the passage for the validator.
-    if value.lower().startswith(attr_stem) or value.lower().startswith("exit load"):
-        return _ensure_sentence(f"For {scheme} ({plan} plan), {value}")
-    return _ensure_sentence(f"For {scheme} ({plan} plan), the {attr_label} is {value}")
-
-
-def passage_trim_answer(
-    citation: RetrievedPassage,
-    *,
-    attribute: str | None = None,
-) -> str:
-    """
-    Credential-free / token-free fallback: prefer the chosen atomic Direct key_fact.
-    Do not trim a random section pack over a matching key_fact.
-    """
-    if citation.chunk_type == "key_fact":
-        converted = _key_fact_to_sentence(citation.text)
-        if converted:
-            return converted
-        return _ensure_sentence(citation.text.strip().splitlines()[0].strip())
-
-    if citation.chunk_type == "key_fact_bundle":
-        lines = [raw.strip() for raw in citation.text.splitlines() if raw.strip()]
-        # Prefer Direct matching attribute line inside the bundle.
-        if attribute:
-            labels = _BUNDLE_ATTR_LABELS.get(attribute, ())
-            preferred = [
-                line
-                for line in lines
-                if any(label in line.lower() for label in labels)
-                and ("| Direct |" in line or re.search(r"\|\s*direct\s*\|", line, re.I))
-            ]
-            for line in preferred or [
-                line for line in lines if any(label in line.lower() for label in labels)
-            ]:
-                converted = _key_fact_to_sentence(line)
-                if converted:
-                    return converted
-                return _ensure_sentence(line)
-        for line in lines:
-            converted = _key_fact_to_sentence(line)
-            if converted:
-                return converted
-            return _ensure_sentence(line)
-
-    sentences = split_sentences(citation.text)
-    if not sentences:
-        snippet = " ".join(citation.text.split())[:240].rstrip()
-        return _ensure_sentence(snippet)
-
-    prefer: tuple[str, ...] = ()
-    if attribute == "elss_lock_in":
-        prefer = ("lock-in", "lock in", "elss", "3 year", "three year")
-    elif attribute == "statement_download":
-        prefer = ("statement", "capital gain", "email", "folio", "account statement")
-    if prefer:
-        picked = [
-            sentence
-            for sentence in sentences
-            if any(token in sentence.lower() for token in prefer)
-        ]
-        if picked:
-            # Cap to 2 sentences to stay inside response contract + token budget.
-            return " ".join(picked[:2])
-    return " ".join(sentences[:2])
+def pick_citation_for_answer(
+    answer: str,
+    prompt_passages: list[RetrievedPassage],
+) -> RetrievedPassage:
+    """Cite the first retrieved passage (prompt order) that contains every number in the answer."""
+    for passage in prompt_passages:
+        if _passage_supports_numbers(passage, answer):
+            return passage
+    return prompt_passages[0]
 
 
 def _api_key(settings: Settings) -> str:
@@ -230,6 +176,7 @@ def _chat_complete(
     *,
     messages: list[dict[str, str]],
     settings: Settings,
+    usage_log: list[dict[str, int]] | None = None,
 ) -> str:
     est = estimate_prompt_tokens(messages)
     logger.info(
@@ -242,14 +189,47 @@ def _chat_complete(
         api_key=_api_key(settings),
         base_url=settings.openai_base_url,
     )
+    kwargs: dict = {}
+    effort = (settings.chat_reasoning_effort or "").strip()
+    if effort:
+        kwargs["extra_body"] = {"reasoning_effort": effort}
     response = client.chat.completions.create(
         model=settings.chat_model,
         messages=messages,
         temperature=float(settings.chat_temperature),
         max_tokens=int(settings.chat_max_tokens),
+        **kwargs,
     )
+    raw_usage = getattr(response, "usage", None)
+    if raw_usage is not None:
+        call_usage = {
+            "prompt_tokens": int(getattr(raw_usage, "prompt_tokens", 0) or 0),
+            "completion_tokens": int(getattr(raw_usage, "completion_tokens", 0) or 0),
+            "total_tokens": int(getattr(raw_usage, "total_tokens", 0) or 0),
+        }
+        logger.info(
+            "chat_usage model=%s prompt_tokens=%s completion_tokens=%s total_tokens=%s",
+            settings.chat_model,
+            call_usage["prompt_tokens"],
+            call_usage["completion_tokens"],
+            call_usage["total_tokens"],
+        )
+        if usage_log is not None:
+            usage_log.append(call_usage)
     choice = response.choices[0].message.content if response.choices else None
     return (choice or "").strip()
+
+
+def _sum_usage(usage_log: list[dict[str, int]], model: str) -> dict[str, int | str] | None:
+    if not usage_log:
+        return None
+    return {
+        "model": model,
+        "calls": len(usage_log),
+        "prompt_tokens": sum(item["prompt_tokens"] for item in usage_log),
+        "completion_tokens": sum(item["completion_tokens"] for item in usage_log),
+        "total_tokens": sum(item["total_tokens"] for item in usage_log),
+    }
 
 
 def generate_factual_answer(
@@ -262,34 +242,37 @@ def generate_factual_answer(
     catalog: SchemeCatalog | None = None,
 ) -> GenerationResult | None:
     """
-    Generate a grounded factual answer. Returns None only when passages are empty
-    (caller should abstain without calling the model).
+    Generate a grounded answer with Groq from retrieved passages.
+
+    Returns None when there are no passages, no Groq key, or the Groq call fails —
+    the caller abstains. Otherwise returns the (possibly invalid) model result.
     """
     settings = settings or get_settings()
     catalog = catalog or get_catalog()
     if not passages:
         return None
+    if not _api_key(settings):
+        logger.error("OPENAI_API_KEY (Groq) is not set; cannot generate an answer")
+        return None
 
-    citation = select_citation_passage(passages, attribute, question=question)
-    if citation is None:
+    primary = select_citation_passage(passages, attribute, question=question)
+    if primary is None:
         return None
 
     prompt_passages = order_passages_for_prompt(
         passages,
-        citation,
+        primary,
         max_passages=int(settings.generation_max_passages),
     )
-    citation_url = citation.source_url
-    last_updated = citation_date(citation)
+    usage_log: list[dict[str, int]] = []
 
-    def _pack(text: str, *, used_model: bool) -> GenerationResult:
-        from app.policy.validator import is_model_abstain
-
-        model_abstain = is_model_abstain(text)
+    def _pack(text: str) -> GenerationResult:
+        citation = pick_citation_for_answer(text, prompt_passages)
+        last_updated = citation_date(citation)
         validation = validate_factual_answer(
             text,
             citation_passage=citation,
-            citation_url=citation_url,
+            citation_url=citation.source_url,
             last_updated=last_updated,
             catalog=catalog,
         )
@@ -298,48 +281,29 @@ def generate_factual_answer(
             text=text,
             sentences=sentences,
             citation_passage=citation,
-            citation=citation_url,
+            citation=citation.source_url,
             last_updated=last_updated,
-            used_model=used_model,
+            used_model=True,
             validation=validation,
-            model_abstain=model_abstain,
+            model_abstain=is_model_abstain(text),
+            usage=_sum_usage(usage_log, settings.chat_model),
         )
 
-    # 1) Passage-trim first — saves Groq RPM/TPM on the common key_fact path
-    #    and on statement/ELSS section packs that already validate.
-    trimmed = passage_trim_answer(citation, attribute=attribute)
-    trim_result = _pack(trimmed, used_model=False)
-    if trim_result.validation.ok:
-        return trim_result
-
-    # 2) No credentials → return best trim (caller may map failed validation to abstain).
-    if not _api_key(settings):
-        if trim_result.model_abstain:
-            return trim_result
-        fallback = split_sentences(citation.text)
-        text = fallback[0] if fallback else MODEL_ABSTAIN_SENTENCE
-        return _pack(text, used_model=False)
-
-    # 3) Compact LLM call only when trim could not validate.
     messages = build_messages(
         question=question,
         scheme_name=scheme_name,
         passages=prompt_passages,
         max_passage_chars=int(settings.generation_max_passage_chars),
     )
-
     try:
-        first = _chat_complete(messages=messages, settings=settings)
+        first = _chat_complete(messages=messages, settings=settings, usage_log=usage_log)
     except Exception:
-        logger.exception("chat completion failed; falling back to passage-trim")
-        return trim_result
+        logger.exception("Groq chat completion failed")
+        return None
 
-    result = _pack(first, used_model=True)
-    if result.validation.ok:
+    result = _pack(first)
+    if result.validation.ok or result.model_abstain:
         return result
-    # Model abstain or invalid → try one short retry, then fall back to trim.
-    if result.model_abstain and trim_result.validation.ok:
-        return trim_result
 
     retry_messages = build_messages(
         question=question,
@@ -349,16 +313,9 @@ def generate_factual_answer(
         retry_reason=result.validation.reason or "unsupported or invalid answer",
     )
     try:
-        second = _chat_complete(messages=retry_messages, settings=settings)
+        second = _chat_complete(messages=retry_messages, settings=settings, usage_log=usage_log)
     except Exception:
-        logger.exception("chat retry failed; falling back to passage-trim")
-        return trim_result
+        logger.exception("Groq chat retry failed")
+        return result
 
-    retry_result = _pack(second, used_model=True)
-    if retry_result.validation.ok:
-        return retry_result
-
-    # Prefer a validating trim over a second failed model answer / abstain.
-    if trim_result.validation.ok:
-        return trim_result
-    return retry_result
+    return _pack(second)

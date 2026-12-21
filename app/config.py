@@ -17,18 +17,20 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    # Groq OpenAI-compatible chat (generation only; embeddings stay local).
+    # Groq OpenAI-compatible chat writes every factual answer; embeddings stay local.
     # Model: openai/gpt-oss-120b
-    # Limits: 30 RPM / 1K RPD / 8K TPM / 200K TPD — prefer passage-trim; tiny prompts.
+    # Limits: 30 RPM / 1K RPD / 8K TPM / 200K TPD — keep prompts small.
     chat_model: str = "openai/gpt-oss-120b"
     openai_base_url: str = "https://api.groq.com/openai/v1"
     openai_api_key: str = ""
     chat_temperature: float = 0.0
-    # Completion cap: 1–3 short sentences; leave headroom under 8K TPM.
-    chat_max_tokens: int = 80
-    # Cap context sent to the model (citation-first; key_facts are short).
-    generation_max_passages: int = 2
-    generation_max_passage_chars: int = 280
+    # gpt-oss is a reasoning model: reasoning tokens count toward max_tokens, so 80 returns
+    # an empty answer. "low" effort + ~160 cap keeps answers short and under 8K TPM.
+    chat_max_tokens: int = 160
+    chat_reasoning_effort: str = "low"
+    # Cap retrieved context sent to the model (primary passage first; key_facts are short).
+    generation_max_passages: int = 4
+    generation_max_passage_chars: int = 400
 
     chroma_path: str = "data/chroma"
     # Coarse cosine floor only. Correctness depends on scheme filter + attribute match.

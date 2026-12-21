@@ -68,12 +68,9 @@ def classify_intent(question: str, catalog: SchemeCatalog | None = None) -> Inte
       advice / comparison → refusal
       returns / performance → performance
       multi-scheme alias match (e.g. bare "multi cap") → refusal
-      known factual attribute or shared topic → factual
-      scheme mention without a known FAQ attribute → abstain (missing_fact)
+      known factual attribute, shared topic, or single scheme mention → factual
       else → abstain
     Ask still refuses 2+ schemes as a safety net if intent is bypassed.
-    Never treat "scheme only" as factual — that answers unrelated key_facts
-    (e.g. fund manager → riskometer).
     """
     catalog = catalog or get_catalog()
     text = (question or "").strip()
@@ -98,8 +95,9 @@ def classify_intent(question: str, catalog: SchemeCatalog | None = None) -> Inte
         "statement_download",
     }
 
-    # Require a known attribute (or shared topic). Scheme alone is abstain.
-    if attribute or shared:
+    # Any question about one catalog scheme (or a shared topic) goes to retrieval;
+    # the LLM abstains when the retrieved passages do not support it.
+    if attribute or shared or schemes:
         return "factual"
 
     return "abstain"

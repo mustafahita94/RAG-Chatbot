@@ -59,6 +59,8 @@ class AskResponse(BaseModel):
     citation: str
     last_updated: str
     disclaimer: str
+    # Groq token usage for this ask; null when the model was not called.
+    usage: dict[str, int | str] | None = None
 
 
 @app.on_event("startup")

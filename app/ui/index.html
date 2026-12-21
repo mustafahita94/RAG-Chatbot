@@ -596,17 +596,35 @@
         "</div>";
     }
 
+    var usage = payload.usage || null;
+    var tokensLabel = "";
+    if (usage && usage.total_tokens) {
+      tokensLabel =
+        '<span class="font-mono text-[12px] text-muted-fg tabular-nums" title="Groq ' +
+        escapeHtml(usage.model || "model") +
+        '">Groq tokens: ' +
+        Number(usage.total_tokens) +
+        " (" +
+        Number(usage.prompt_tokens || 0) +
+        " in + " +
+        Number(usage.completion_tokens || 0) +
+        " out)</span>";
+    }
+
     var footer = "";
-    if (lastUpdated) {
+    if (lastUpdated || tokensLabel) {
       footer =
-        '<footer class="px-5 sm:px-6 py-3 ' +
+        '<footer class="px-5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 ' +
         meta.footerBg +
         " border-t " +
         meta.footerBorder +
         '">' +
-        '<span class="font-mono text-[12px] text-muted-fg tabular-nums">Last updated from sources: ' +
-        formatDate(lastUpdated) +
-        "</span>" +
+        (lastUpdated
+          ? '<span class="font-mono text-[12px] text-muted-fg tabular-nums">Last updated from sources: ' +
+            formatDate(lastUpdated) +
+            "</span>"
+          : "<span></span>") +
+        tokensLabel +
         "</footer>";
     }
 

@@ -335,14 +335,12 @@ def retrieve(
     if not scheme_ids:
         return []
 
-    # Statement path: require a resolvable AMC and hard-filter shared docs by amc.
+    # Statement path: narrow to the AMC's docs when one is named.
     if attribute == "statement_download" or (
         scheme_ids == ["shared"]
         and any(token in question.lower() for token in ("statement", "capital gains", "capital gain"))
     ):
         amc = amc if amc is not None else detect_retrieval_amc(question, catalog)
-        if not amc:
-            return []
 
     top_k = top_k or settings.retrieval_top_k
     # Floor at 8 so prose key_facts that lose dense (rank ~6) still reach rerank.
